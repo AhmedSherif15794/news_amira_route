@@ -1,0 +1,18 @@
+{
+    "home" : "Inicio",
+    "general" : "General",
+    "good_morning" : "Buenos días",
+    "here_is_some_news_for_you" : "Aquí tienes algunas noticias para ti",
+    "view_full_articel" : "Ver artículo completo",
+    "search" : "Buscar",
+    "news_app" : "Aplicación de noticias",
+    "go_to_home" : "Ir al inicio",
+    "them" : "Tema",
+    "dark" : "Oscuro",
+    "light" : "Claro",
+    "language" : "Idioma",
+    "english" : "Inglés",
+    "arabic" : "Árabe",
+    "spanish" : "Español",
+    "french" : "Francés"
+}
