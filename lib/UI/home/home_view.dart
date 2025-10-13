@@ -1,9 +1,9 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:news_amira_route/UI/home/category_details/category_details.dart';
 import 'package:news_amira_route/providers/app_language_provider.dart';
 import 'package:news_amira_route/providers/app_theme_provider.dart';
 import 'package:news_amira_route/utils/app_assets.dart';
@@ -67,6 +67,7 @@ class HomeView extends StatelessWidget {
           ),
         ],
       ),
+      body: CategoryDetails(),
     );
   }
 }
