@@ -1,11 +1,13 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_amira_route/Api/api_manager.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
 
 class CategoryDetails extends StatefulWidget {
-  const CategoryDetails({super.key});
-
+  CategoryDetails({super.key});
+  int currentTabIndex = 0;
   @override
   State<CategoryDetails> createState() => _CategoryDetailsState();
 }
@@ -64,9 +66,24 @@ class _CategoryDetailsState extends State<CategoryDetails> {
             separatorBuilder: (context, index) => SizedBox(width: 10.w),
             itemCount: snapshot.data?.sources?.length ?? 0,
             itemBuilder:
-                (context, index) => Text(
-                  snapshot.data?.sources?[index].name ?? "",
-                  style: Theme.of(context).textTheme.displayMedium,
+                (context, index) => InkWell(
+                  onTap: () {
+                    widget.currentTabIndex = index;
+                    setState(() {});
+                  },
+                  child: Text(
+                    snapshot.data?.sources?[index].name ?? "",
+                    style:
+                        widget.currentTabIndex == index
+                            ? Theme.of(
+                              context,
+                            ).textTheme.displayMedium!.copyWith(
+                              decoration: TextDecoration.underline,
+                              decorationColor: Theme.of(context).primaryColor,
+                              decorationThickness: 2,
+                            )
+                            : Theme.of(context).textTheme.bodySmall,
+                  ),
                 ),
           );
         },
