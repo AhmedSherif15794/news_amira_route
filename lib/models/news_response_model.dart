@@ -1,13 +1,27 @@
+import 'package:news_amira_route/models/source_response_model.dart';
+
 class NewsResponseModel {
   String? status;
+  // success
   int? totalResults;
   List<Article>? articles;
+  // error
+  String? code;
+  String? message;
 
-  NewsResponseModel({this.status, this.totalResults, this.articles});
+  NewsResponseModel({
+    this.status,
+    this.totalResults,
+    this.articles,
+    this.code,
+    this.message,
+  });
 
   NewsResponseModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     totalResults = json['totalResults'];
+    code = json['code'];
+    message = json['message'];
     if (json['articles'] != null) {
       articles = <Article>[];
       json['articles'].forEach((v) {
@@ -20,6 +34,8 @@ class NewsResponseModel {
     final Map<String, dynamic> data = {};
     data['status'] = status;
     data['totalResults'] = totalResults;
+    data['code'] = code;
+    data['message'] = message;
     if (articles != null) {
       data['articles'] = articles!.map((v) => v.toJson()).toList();
     }
@@ -71,25 +87,6 @@ class Article {
     data['urlToImage'] = urlToImage;
     data['publishedAt'] = publishedAt;
     data['content'] = content;
-    return data;
-  }
-}
-
-class Source {
-  String? id;
-  String? name;
-
-  Source({this.id, this.name});
-
-  Source.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = {};
-    data['id'] = id;
-    data['name'] = name;
     return data;
   }
 }
