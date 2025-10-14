@@ -67,4 +67,16 @@ class AppFunctions {
 
     popDialog(context: context);
   }
+
+  static String dateMinusDate({
+    required DateTime date1,
+    required DateTime date2,
+  }) {
+    int intDate1 = date1.millisecondsSinceEpoch;
+    int intDate2 = date2.millisecondsSinceEpoch;
+    int result = intDate1 - intDate2;
+    DateTime resultDate = DateTime.fromMillisecondsSinceEpoch(result);
+
+    return resultDate.toString();
+  }
 }

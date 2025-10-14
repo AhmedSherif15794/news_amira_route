@@ -14,5 +14,7 @@
     "english" : "English",
     "arabic" : "Arabic",
     "spanish" : "Spanish",
-    "french" : "French"
+    "french" : "French",
+    "by" : "By",
+    "minutes_ago"  :  "minutes ago"
 }
