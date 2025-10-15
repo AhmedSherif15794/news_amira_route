@@ -6,6 +6,7 @@ import 'package:news_amira_route/UI/home/home_view.dart';
 import 'package:news_amira_route/caching/shared_prefs.dart';
 import 'package:news_amira_route/providers/app_language_provider.dart';
 import 'package:news_amira_route/providers/app_theme_provider.dart';
+import 'package:news_amira_route/providers/source_tab_index_provider.dart';
 import 'package:news_amira_route/utils/app_routes.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:news_amira_route/utils/app_theme.dart';
@@ -21,6 +22,7 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (context) => AppThemeProvider()),
         ChangeNotifierProvider(create: (context) => AppLanguageProvider()),
+        ChangeNotifierProvider(create: (context) => SourceTabIndexProvider()),
       ],
 
       child: MyApp(),

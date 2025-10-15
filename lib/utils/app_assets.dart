@@ -11,4 +11,5 @@ class AppAssets {
   static const String logoLight = 'assets/images/logo_light.png';
   static const String splashLight = 'assets/images/splash_light.png';
   static const String splashdark = 'assets/images/splash_dark.png';
+  static const String newsDefaultImage = 'assets/images/news_default_image.jpg';
 }

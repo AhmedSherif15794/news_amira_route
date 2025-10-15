@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
+import 'package:news_amira_route/providers/source_tab_index_provider.dart';
+import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
 class SourcesTabWidget extends StatefulWidget {
@@ -13,8 +15,9 @@ class SourcesTabWidget extends StatefulWidget {
     // required this.onTap,
   });
   List<Source> sources;
-  int currentTabIndex = 0;
-  // void Function() onTap;
+  // int currentTabIndex;
+  // final void Function() onTap;
+
   @override
   State<SourcesTabWidget> createState() => _SourcesTabWidgetState();
 }
@@ -22,6 +25,8 @@ class SourcesTabWidget extends StatefulWidget {
 class _SourcesTabWidgetState extends State<SourcesTabWidget> {
   @override
   Widget build(BuildContext context) {
+    var tabProvider = Provider.of<SourceTabIndexProvider>(context);
+
     return ListView.separated(
       scrollDirection: Axis.horizontal,
 
@@ -32,15 +37,16 @@ class _SourcesTabWidgetState extends State<SourcesTabWidget> {
       itemBuilder:
           (context, index) => GestureDetector(
             onTap: () {
-              widget.currentTabIndex = index;
-              // widget.onTap();
+              tabProvider.changeTabIndex(index);
               setState(() {});
-              log("widget.currentTabIndex  :  ${widget.currentTabIndex}");
+              // widget.onTap();
+              log("widget.currentTabIndex  :  ${tabProvider.currentTabIndex}");
             },
+
             child: Text(
               widget.sources[index].name ?? "",
               style:
-                  widget.currentTabIndex == index
+                  tabProvider.currentTabIndex == index
                       ? Theme.of(context).textTheme.displayMedium!.copyWith(
                         decoration: TextDecoration.underline,
                         decorationColor: Theme.of(context).primaryColor,

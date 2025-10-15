@@ -26,10 +26,10 @@ class ApiManager {
     }
   }
 
-  static Future<NewsResponseModel?> getNews(String source) async {
+  static Future<NewsResponseModel?> getNews(String sourceId) async {
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.newsApi, {
       "apiKey": ApiConstants.apiKey,
-      "sources": source,
+      "sources": sourceId,
     });
     http.Response response = await http.get(url);
 

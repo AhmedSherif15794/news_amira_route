@@ -4,7 +4,7 @@ import 'package:news_amira_route/caching/shared_prefs.dart';
 class AppThemeProvider extends ChangeNotifier {
   bool isDarkMode = SharedPrefs.getData("dark_mode") ?? false;
 
-  ThemeMode themeMode = ThemeMode.light;
+  ThemeMode themeMode = ThemeMode.dark;
 
   // ThemeMode getThemeMode() {
   //   if (isDarkMode) {
