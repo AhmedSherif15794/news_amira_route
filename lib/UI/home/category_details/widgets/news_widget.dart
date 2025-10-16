@@ -62,19 +62,29 @@ class _NewsWidgetState extends State<NewsWidget> {
         }
 
         List<Article> newsList = snapshot.data?.articles ?? [];
-
+        if (newsList.isEmpty) {
+          return Column(
+            children: [
+              SizedBox(height: MediaQuery.of(context).size.height * 0.4),
+              Text(
+                "No News right Now",
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ],
+          );
+        }
         return Expanded(
           child: ListView.separated(
             itemCount: newsList.length,
 
-            separatorBuilder: (context, index) => SizedBox(height: 12.h),
+            separatorBuilder: (context, index) => SizedBox(height: 16.h),
 
             itemBuilder: (context, index) {
               return NewsItem(
                 image: newsList[index].urlToImage ?? "",
                 title: newsList[index].title ?? "",
                 author: newsList[index].author ?? "",
-                publishedTime: newsList[index].publishedAt!,
+                publishedTime: newsList[index].publishedAt ?? '',
                 sourceID: newsList[index].source!.id!,
               );
             },

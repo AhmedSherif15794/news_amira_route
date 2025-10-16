@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_amira_route/Api/api_manager.dart';
@@ -75,18 +74,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
                 child: Column(
                   children: [
                     // Source tabs
-                    Container(
-                      height: 30.h,
-                      child: SourcesTabWidget(
-                        sources: sources,
-                        // currentTabIndex: tabProvider.currentTabIndex,
-                        // onTap: () {
-                        //   setState(() {
-                        //     tabProvider.changeTabIndex(currentTabIndex);
-                        //   });
-                        // },
-                      ),
-                    ),
+                    SourcesTabWidget(sources: sources),
                     // news
                     NewsWidget(source: sources[tabProvider.currentTabIndex]),
                   ],
