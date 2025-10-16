@@ -55,6 +55,40 @@ class AppStyles {
     color: AppColors.grey,
   );
 
+  // medium 36
+  static final TextStyle medium36white = GoogleFonts.inter(
+    fontSize: 36.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.white,
+  );
+  static final TextStyle medium36black = GoogleFonts.inter(
+    fontSize: 36.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.black,
+  );
+  static final TextStyle medium36grey = GoogleFonts.inter(
+    fontSize: 36.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.grey,
+  );
+
+  // medium 30
+  static final TextStyle medium30white = GoogleFonts.inter(
+    fontSize: 30.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.white,
+  );
+  static final TextStyle medium30black = GoogleFonts.inter(
+    fontSize: 30.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.black,
+  );
+  static final TextStyle medium30grey = GoogleFonts.inter(
+    fontSize: 36.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.grey,
+  );
+
   // medium 24
   static final TextStyle medium24white = GoogleFonts.inter(
     fontSize: 24.sp,

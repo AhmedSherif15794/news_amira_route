@@ -10,7 +10,7 @@ class ApiManager {
 
   static Future<SourceResponseModel?> getSources() async {
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.sourcesApi, {
-      "apiKey": ApiConstants.apiKey,
+      "apiKey": ApiConstants.secondApiKey,
     });
     http.Response response = await http.get(url);
 
@@ -28,7 +28,7 @@ class ApiManager {
 
   static Future<NewsResponseModel?> getNews(String sourceId) async {
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.newsApi, {
-      "apiKey": ApiConstants.apiKey,
+      "apiKey": ApiConstants.secondApiKey,
       "sources": sourceId,
     });
     http.Response response = await http.get(url);

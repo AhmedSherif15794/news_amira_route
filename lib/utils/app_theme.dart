@@ -40,6 +40,9 @@ class AppTheme {
       displayMedium: AppStyles.bold16black,
       bodyLarge: AppStyles.medium20black,
       bodySmall: AppStyles.medium14black,
+      titleLarge: AppStyles.medium24black,
+      headlineLarge: AppStyles.medium36white,
+      headlineMedium: AppStyles.medium24black,
     ),
   );
 
@@ -78,6 +81,9 @@ class AppTheme {
       displayMedium: AppStyles.bold16white,
       bodyLarge: AppStyles.medium20white,
       bodySmall: AppStyles.medium14white,
+      titleLarge: AppStyles.medium24white,
+      headlineLarge: AppStyles.medium36black,
+      headlineMedium: AppStyles.medium24white,
     ),
   );
 }

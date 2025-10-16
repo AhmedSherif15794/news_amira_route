@@ -1,7 +1,5 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_amira_route/UI/home/category_details/widgets/news_widget.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
 import 'package:news_amira_route/providers/source_tab_index_provider.dart';
 import 'package:news_amira_route/utils/app_colors.dart';

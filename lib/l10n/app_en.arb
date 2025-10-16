@@ -16,5 +16,18 @@
     "spanish" : "Spanish",
     "french" : "French",
     "by" : "By",
-    "minutes_ago"  :  "minutes ago"
+    "minutes_ago"  :  "minutes ago",
+    "oops_something_went_wrong"  :  "Oops, Something went wrong!!",
+    "try_again"  :  "try again",
+    "no_news_right_now"  :  "No News right Now",
+
+    "view_all"  :  "View All",
+    "general"  :  "General",
+    "business"  :  "Business",
+    "entertainment"  :  "Entertainment",
+    "health"  :  "Health",
+    "science"  :  "Science",
+    "sports"  :  "Sports",
+    "technology"  :  "Technology"
 }
+

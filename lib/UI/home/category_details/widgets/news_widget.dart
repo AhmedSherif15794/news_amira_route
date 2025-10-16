@@ -4,6 +4,7 @@ import 'package:news_amira_route/Api/api_manager.dart';
 import 'package:news_amira_route/UI/home/category_details/widgets/news_item.dart';
 import 'package:news_amira_route/models/news_response_model.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // ignore: must_be_immutable
 class NewsWidget extends StatefulWidget {
@@ -28,7 +29,7 @@ class _NewsWidgetState extends State<NewsWidget> {
           return Column(
             children: [
               Text(
-                "Oops, Something went wrong!!",
+                AppLocalizations.of(context)!.oops_something_went_wrong,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
 
@@ -37,7 +38,7 @@ class _NewsWidgetState extends State<NewsWidget> {
                   ApiManager.getNews(widget.source.id ?? '');
                   setState(() {});
                 },
-                child: Text("try again"),
+                child: Text(AppLocalizations.of(context)!.try_again),
               ),
             ],
           );
@@ -55,7 +56,7 @@ class _NewsWidgetState extends State<NewsWidget> {
                   ApiManager.getNews(widget.source.id ?? '');
                   setState(() {});
                 },
-                child: Text("try again"),
+                child: Text(AppLocalizations.of(context)!.try_again),
               ),
             ],
           );
@@ -67,7 +68,7 @@ class _NewsWidgetState extends State<NewsWidget> {
             children: [
               SizedBox(height: MediaQuery.of(context).size.height * 0.4),
               Text(
-                "No News right Now",
+                AppLocalizations.of(context)!.no_news_right_now,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ],

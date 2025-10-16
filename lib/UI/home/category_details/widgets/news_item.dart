@@ -57,26 +57,24 @@ class NewsItem extends StatelessWidget {
               height: 300.h,
               fit: BoxFit.cover,
             ),
-            // Image.network(
-            //   image,
-            //   // width: double.infinity,
-            //   height: 300.h,
-            //   fit: BoxFit.cover,
-            // ),
           ),
 
           // title
           Text(title, style: Theme.of(context).textTheme.displayMedium),
 
           // Author & publishedTime
-          Column(
-            // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: 15.w,
             children: [
               // Author
-              Text(
-                "${AppLocalizations.of(context)!.by} : $author",
-                style: AppStyles.medium12grey,
+              Expanded(
+                child: Text(
+                  "${AppLocalizations.of(context)!.by} : $author",
+                  style: AppStyles.medium12grey,
+                ),
               ),
+
               // published at
               Text(
                 // "${AppFunctions.dateMinusDate(date1: formatedDate!, date2: DateTime.now())}  ${AppLocalizations.of(context)!.minutes_ago}",
@@ -84,11 +82,11 @@ class NewsItem extends StatelessWidget {
                 style: AppStyles.medium12grey,
               ),
               // source Id
-              Text(
-                // "${AppFunctions.dateMinusDate(date1: formatedDate!, date2: DateTime.now())}  ${AppLocalizations.of(context)!.minutes_ago}",
-                sourceID,
-                style: AppStyles.medium12grey,
-              ),
+              // Text(
+              //   // "${AppFunctions.dateMinusDate(date1: formatedDate!, date2: DateTime.now())}  ${AppLocalizations.of(context)!.minutes_ago}",
+              //   sourceID,
+              //   style: AppStyles.medium12grey,
+              // ),
             ],
           ),
         ],

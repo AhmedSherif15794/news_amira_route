@@ -7,6 +7,7 @@ import 'package:news_amira_route/UI/home/category_details/widgets/sources_tab_wi
 import 'package:news_amira_route/models/source_response_model.dart';
 import 'package:news_amira_route/providers/source_tab_index_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CategoryDetails extends StatefulWidget {
   const CategoryDetails({super.key});
@@ -35,7 +36,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
                 return Column(
                   children: [
                     Text(
-                      "Oops, Something went wrong!!",
+                      AppLocalizations.of(context)!.oops_something_went_wrong,
                       style: Theme.of(context).textTheme.bodyLarge,
                     ),
 
@@ -44,7 +45,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
                         ApiManager.getSources();
                         setState(() {});
                       },
-                      child: Text("try again"),
+                      child: Text(AppLocalizations.of(context)!.try_again),
                     ),
                   ],
                 );
@@ -62,7 +63,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
                         ApiManager.getSources();
                         setState(() {});
                       },
-                      child: Text("try again"),
+                      child: Text(AppLocalizations.of(context)!.try_again),
                     ),
                   ],
                 );
