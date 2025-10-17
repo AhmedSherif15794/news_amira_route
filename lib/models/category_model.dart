@@ -14,7 +14,7 @@ class CategoryModel {
 business  entertainment  general  health  science  sports  technology
   */
   static List<CategoryModel> getCategoriesList(BuildContext context) {
-    var themeProvider = Provider.of<AppThemeProvider>(context);
+    var themeProvider = Provider.of<AppThemeProvider>(context, listen: false);
 
     return [
       // general

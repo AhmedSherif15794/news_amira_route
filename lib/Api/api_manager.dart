@@ -8,9 +8,10 @@ import 'package:news_amira_route/models/source_response_model.dart';
 class ApiManager {
   // https://newsapi.org/v2/top-headlines/sources?apiKey=a85bfb7c884840f0962ccad1cd7c8d64&category=science
 
-  static Future<SourceResponseModel?> getSources() async {
+  static Future<SourceResponseModel?> getSources(String categoryId) async {
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.sourcesApi, {
       "apiKey": ApiConstants.secondApiKey,
+      "category": categoryId,
     });
     http.Response response = await http.get(url);
 

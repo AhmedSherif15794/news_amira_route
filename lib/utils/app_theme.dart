@@ -32,6 +32,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(16.r),
         ),
         textStyle: AppStyles.medium20black,
+        padding: EdgeInsets.all(18.r),
       ),
     ),
 
@@ -73,6 +74,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(16.r),
         ),
         textStyle: AppStyles.medium20white,
+        padding: EdgeInsets.all(18.r),
       ),
     ),
 

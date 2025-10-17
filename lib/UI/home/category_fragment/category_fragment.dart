@@ -5,8 +5,8 @@ import 'package:news_amira_route/UI/home/category_fragment/widgets/category_card
 import 'package:news_amira_route/models/category_model.dart';
 
 class CategoryFragment extends StatelessWidget {
-  const CategoryFragment({super.key});
-
+  const CategoryFragment({super.key, required this.onCategoryTap});
+  final void Function(CategoryModel) onCategoryTap;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -26,11 +26,20 @@ class CategoryFragment extends StatelessWidget {
               itemCount: CategoryModel.getCategoriesList(context).length,
               separatorBuilder: (context, index) => SizedBox(height: 16.h),
               itemBuilder: (context, index) {
-                return CategoryCard(
-                  image: CategoryModel.getCategoriesList(context)[index].image,
-                  categoryTitle:
-                      CategoryModel.getCategoriesList(context)[index].title,
-                  index: index,
+                return InkWell(
+                  borderRadius: BorderRadius.circular(24.r),
+                  onTap: () {
+                    onCategoryTap(
+                      CategoryModel.getCategoriesList(context)[index],
+                    );
+                  },
+                  child: CategoryCard(
+                    image:
+                        CategoryModel.getCategoriesList(context)[index].image,
+                    categoryTitle:
+                        CategoryModel.getCategoriesList(context)[index].title,
+                    index: index,
+                  ),
                 );
               },
             ),

@@ -4,13 +4,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_amira_route/Api/api_manager.dart';
 import 'package:news_amira_route/UI/home/category_details/widgets/news_widget.dart';
 import 'package:news_amira_route/UI/home/category_details/widgets/sources_tab_widget.dart';
+import 'package:news_amira_route/models/category_model.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
 import 'package:news_amira_route/providers/source_tab_index_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CategoryDetails extends StatefulWidget {
-  const CategoryDetails({super.key});
+  const CategoryDetails({super.key, required this.categoryModel});
+  final CategoryModel categoryModel;
   @override
   State<CategoryDetails> createState() => _CategoryDetailsState();
 }
@@ -25,7 +27,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
         children: [
           // sources Tabs
           FutureBuilder<SourceResponseModel?>(
-            future: ApiManager.getSources(),
+            future: ApiManager.getSources(widget.categoryModel.id),
             builder: (context, snapshot) {
               // loading
               if (snapshot.connectionState == ConnectionState.waiting) {
@@ -42,7 +44,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
 
                     ElevatedButton(
                       onPressed: () {
-                        ApiManager.getSources();
+                        ApiManager.getSources(widget.categoryModel.id);
                         setState(() {});
                       },
                       child: Text(AppLocalizations.of(context)!.try_again),
@@ -60,7 +62,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
                     ),
                     ElevatedButton(
                       onPressed: () {
-                        ApiManager.getSources();
+                        ApiManager.getSources(widget.categoryModel.id);
                         setState(() {});
                       },
                       child: Text(AppLocalizations.of(context)!.try_again),

@@ -15,8 +15,8 @@ class CategoryCard extends StatelessWidget {
   final int index;
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {},
+    return Directionality(
+      textDirection: TextDirection.ltr,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         width: double.infinity,
