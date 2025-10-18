@@ -91,7 +91,7 @@ class _NewsWidgetState extends State<NewsWidget> {
                     context: context,
                     builder: (context) {
                       return NewsBottomSheet(
-                        description: newsList[index].description ?? "AnyThing",
+                        description: newsList[index].description ?? "",
                         image: newsList[index].urlToImage!,
                         url: newsList[index].url ?? "",
                       );

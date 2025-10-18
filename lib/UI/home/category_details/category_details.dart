@@ -68,20 +68,29 @@ class _CategoryDetailsState extends State<CategoryDetails> {
 
           List<Source> sources = snapshot.data?.sources ?? [];
 
-          return Column(
-            children: [
-              // Source tabs
-              SourcesTabWidget(
-                currentTabIndex: currentTabIndex,
-                sources: sources,
-                onTap: (sourcesTabWidgetsCurrentTab) {
-                  currentTabIndex = sourcesTabWidgetsCurrentTab;
-                  setState(() {});
-                },
-              ),
-              // news
-              NewsWidget(source: sources[currentTabIndex]),
-            ],
+          return RefreshIndicator(
+            onRefresh: () async {
+              await ApiManager.getSources(widget.categoryModel.id);
+              setState(() {});
+            },
+            backgroundColor: Theme.of(context).primaryColor,
+            color: Theme.of(context).scaffoldBackgroundColor,
+
+            child: Column(
+              children: [
+                // Source tabs
+                SourcesTabWidget(
+                  currentTabIndex: currentTabIndex,
+                  sources: sources,
+                  onTap: (sourcesTabWidgetsCurrentTab) {
+                    currentTabIndex = sourcesTabWidgetsCurrentTab;
+                    setState(() {});
+                  },
+                ),
+                // news
+                NewsWidget(source: sources[currentTabIndex]),
+              ],
+            ),
           );
         },
       ),
