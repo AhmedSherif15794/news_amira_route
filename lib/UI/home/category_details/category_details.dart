@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_amira_route/Api/api_manager.dart';
@@ -6,8 +5,6 @@ import 'package:news_amira_route/UI/home/category_details/widgets/news_widget.da
 import 'package:news_amira_route/UI/home/category_details/widgets/sources_tab_widget.dart';
 import 'package:news_amira_route/models/category_model.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
-import 'package:news_amira_route/providers/source_tab_index_provider.dart';
-import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CategoryDetails extends StatefulWidget {
@@ -18,74 +15,75 @@ class CategoryDetails extends StatefulWidget {
 }
 
 class _CategoryDetailsState extends State<CategoryDetails> {
+  int currentTabIndex = 0;
   @override
   Widget build(BuildContext context) {
-    var tabProvider = Provider.of<SourceTabIndexProvider>(context);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-      child: Column(
-        children: [
-          // sources Tabs
-          FutureBuilder<SourceResponseModel?>(
-            future: ApiManager.getSources(widget.categoryModel.id),
-            builder: (context, snapshot) {
-              // loading
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return Center(child: CircularProgressIndicator());
-              }
-              // error
-              if (snapshot.hasError) {
-                return Column(
-                  children: [
-                    Text(
-                      AppLocalizations.of(context)!.oops_something_went_wrong,
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
 
-                    ElevatedButton(
-                      onPressed: () {
-                        ApiManager.getSources(widget.categoryModel.id);
-                        setState(() {});
-                      },
-                      child: Text(AppLocalizations.of(context)!.try_again),
-                    ),
-                  ],
-                );
-              }
-              // error response
-              if (snapshot.data?.status != 'ok') {
-                return Column(
-                  children: [
-                    Text(
-                      snapshot.data!.message!,
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        ApiManager.getSources(widget.categoryModel.id);
-                        setState(() {});
-                      },
-                      child: Text(AppLocalizations.of(context)!.try_again),
-                    ),
-                  ],
-                );
-              }
-
-              List<Source> sources = snapshot.data?.sources ?? [];
-              log(tabProvider.currentTabIndex.toString());
-              return Expanded(
-                child: Column(
-                  children: [
-                    // Source tabs
-                    SourcesTabWidget(sources: sources),
-                    // news
-                    NewsWidget(source: sources[tabProvider.currentTabIndex]),
-                  ],
+      child: FutureBuilder<SourceResponseModel?>(
+        future: ApiManager.getSources(widget.categoryModel.id),
+        builder: (context, snapshot) {
+          // loading
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(child: CircularProgressIndicator());
+          }
+          // error
+          if (snapshot.hasError) {
+            return Column(
+              children: [
+                Text(
+                  AppLocalizations.of(context)!.oops_something_went_wrong,
+                  style: Theme.of(context).textTheme.bodyLarge,
                 ),
-              );
-            },
-          ),
-        ],
+
+                ElevatedButton(
+                  onPressed: () {
+                    ApiManager.getSources(widget.categoryModel.id);
+                    setState(() {});
+                  },
+                  child: Text(AppLocalizations.of(context)!.try_again),
+                ),
+              ],
+            );
+          }
+          // error response
+          if (snapshot.data?.status != 'ok') {
+            return Column(
+              children: [
+                Text(
+                  snapshot.data!.message!,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    ApiManager.getSources(widget.categoryModel.id);
+                    setState(() {});
+                  },
+                  child: Text(AppLocalizations.of(context)!.try_again),
+                ),
+              ],
+            );
+          }
+
+          List<Source> sources = snapshot.data?.sources ?? [];
+
+          return Column(
+            children: [
+              // Source tabs
+              SourcesTabWidget(
+                currentTabIndex: currentTabIndex,
+                sources: sources,
+                onTap: (sourcesTabWidgetsCurrentTab) {
+                  currentTabIndex = sourcesTabWidgetsCurrentTab;
+                  setState(() {});
+                },
+              ),
+              // news
+              NewsWidget(source: sources[currentTabIndex]),
+            ],
+          );
+        },
       ),
     );
   }
