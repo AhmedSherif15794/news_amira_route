@@ -4,8 +4,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:news_amira_route/providers/app_language_provider.dart';
 import 'package:news_amira_route/utils/app_assets.dart';
+import 'package:news_amira_route/utils/app_functions.dart';
 import 'package:news_amira_route/utils/app_styles.dart';
+import 'package:provider/provider.dart';
 
 class NewsItem extends StatelessWidget {
   NewsItem({
@@ -22,14 +25,16 @@ class NewsItem extends StatelessWidget {
   final String publishedTime;
   final String sourceID;
   DateTime? formatedDate;
+
   @override
   Widget build(BuildContext context) {
+    var languageProvider = Provider.of<AppLanguageProvider>(context);
     // "2025-09-17T19:55:35Z"
-    // formatedDate = DateTime.parse(
-    //   "${publishedTime.substring(0, 10)} ${publishedTime.substring(11, 19)}",
-    // );
-    // log(publishedTime);
-    // log(formatedDate.toString());
+    formatedDate = DateTime.parse(publishedTime);
+    Map<String, int> mapTimeAgo = AppFunctions.dateMinusDate(
+      date1: DateTime.now(),
+      date2: formatedDate!,
+    );
     return Container(
       padding: EdgeInsets.all(8.r),
       decoration: BoxDecoration(
@@ -76,17 +81,38 @@ class NewsItem extends StatelessWidget {
               ),
 
               // published at
-              Text(
-                // "${AppFunctions.dateMinusDate(date1: formatedDate!, date2: DateTime.now())}  ${AppLocalizations.of(context)!.minutes_ago}",
-                publishedTime,
-                style: AppStyles.medium12grey,
-              ),
-              // source Id
-              // Text(
-              //   // "${AppFunctions.dateMinusDate(date1: formatedDate!, date2: DateTime.now())}  ${AppLocalizations.of(context)!.minutes_ago}",
-              //   sourceID,
+              // if(languageProvider.isArabic())...[
+
+              //    Text(
+              //   mapTimeAgo.keys.first == "minutes"
+              //       ? "${AppLocalizations.of(context)!.minutes_ago} ${mapTimeAgo.values.first}"
+              //       : mapTimeAgo.keys.first == "hours"
+              //       ? "${AppLocalizations.of(context)!.hours_ago} ${mapTimeAgo.values.first}"
+              //       : "${AppLocalizations.of(context)!.days_ago} ${mapTimeAgo.values.first}",
+
               //   style: AppStyles.medium12grey,
               // ),
+              // ],
+              // else ...[]
+              languageProvider.isArabic()
+                  ? Text(
+                    mapTimeAgo.keys.first == "minutes"
+                        ? "${AppLocalizations.of(context)!.minutes_ago} ${mapTimeAgo.values.first}"
+                        : mapTimeAgo.keys.first == "hours"
+                        ? "${AppLocalizations.of(context)!.hours_ago} ${mapTimeAgo.values.first}"
+                        : "${AppLocalizations.of(context)!.days_ago} ${mapTimeAgo.values.first}",
+
+                    style: AppStyles.medium12grey,
+                  )
+                  : Text(
+                    mapTimeAgo.keys.first == "minutes"
+                        ? "${mapTimeAgo.values.first} ${AppLocalizations.of(context)!.minutes_ago}"
+                        : mapTimeAgo.keys.first == "hours"
+                        ? "${mapTimeAgo.values.first}  ${AppLocalizations.of(context)!.hours_ago}"
+                        : "${mapTimeAgo.values.first}  ${AppLocalizations.of(context)!.days_ago}",
+
+                    style: AppStyles.medium12grey,
+                  ),
             ],
           ),
         ],

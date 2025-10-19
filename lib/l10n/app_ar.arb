@@ -17,7 +17,11 @@
     "french" : "الفرنسية",
     "germany" : "الألمانية",
     "by" : "بواسطة",
+    
     "minutes_ago"  :  "منذ دقائق",
+    "hours_ago": "منذ ساعات",
+    "days_ago": "منذ أيام",
+
     "oops_something_went_wrong"  :  "عذرًا، حدث خطأ ما!!",
     "try_again"  :  "حاول مرة أخرى",
     "no_news_right_now"  :  "لا توجد أخبار الآن",

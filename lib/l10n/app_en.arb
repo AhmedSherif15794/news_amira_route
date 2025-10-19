@@ -18,6 +18,8 @@
     "germany" : "Germany",
     "by" : "By",
     "minutes_ago"  :  "minutes ago",
+    "hours_ago"  :  "hours ago",
+    "days_ago"  :  "days ago",
     "oops_something_went_wrong"  :  "Oops, Something went wrong!!",
     "try_again"  :  "try again",
     "no_news_right_now"  :  "No News right Now",

@@ -17,7 +17,11 @@
     "french" : "Francés",
     "germany" : "Alemán",
     "by" : "Por",
+
     "minutes_ago"  :  "hace minutos",
+    "hours_ago": "hace horas",
+    "days_ago": "hace días",
+
     "oops_something_went_wrong"  :  "¡Ups! Algo salió mal",
     "try_again"  :  "Intentar de nuevo",
     "no_news_right_now"  :  "No hay noticias en este momento",

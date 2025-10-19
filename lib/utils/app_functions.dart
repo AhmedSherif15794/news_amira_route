@@ -68,15 +68,24 @@ class AppFunctions {
     popDialog(context: context);
   }
 
-  static String dateMinusDate({
+  static Map<String, int> dateMinusDate({
     required DateTime date1,
     required DateTime date2,
   }) {
-    int intDate1 = date1.millisecondsSinceEpoch;
-    int intDate2 = date2.millisecondsSinceEpoch;
-    int result = intDate1 - intDate2;
-    DateTime resultDate = DateTime.fromMillisecondsSinceEpoch(result);
-
-    return resultDate.toString();
+    int resultInMinutes = date1.difference(date2).inMinutes;
+    // minutes
+    if (resultInMinutes < 60) {
+      return {"minutes": resultInMinutes};
+    }
+    // hours
+    else if (resultInMinutes < 1440) {
+      int resultInHours = date1.difference(date2).inHours;
+      return {"hours ": resultInHours};
+    }
+    // days
+    else {
+      int resultInDays = date1.difference(date2).inDays;
+      return {"days ": resultInDays};
+    }
   }
 }
