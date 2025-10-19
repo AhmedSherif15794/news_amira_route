@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:news_amira_route/caching/shared_prefs.dart';
 
 class AppThemeProvider extends ChangeNotifier {
-  ThemeMode themeMode = ThemeMode.dark;
+  ThemeMode themeMode =
+      (SharedPrefs.getData("isdark") ?? true)
+          ? ThemeMode.dark
+          : ThemeMode.light;
 
   // change theme
   void changeTheme(ThemeMode theme) {
     if (themeMode == theme) return;
     themeMode = theme;
     if (themeMode == ThemeMode.dark) {
-      SharedPrefs.setData("dark_mode", true);
+      SharedPrefs.setData("isdark", true);
     } else {
-      SharedPrefs.setData("dark_mode", false);
+      SharedPrefs.setData("isdark", false);
     }
     notifyListeners();
   }
