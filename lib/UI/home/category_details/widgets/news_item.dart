@@ -17,13 +17,11 @@ class NewsItem extends StatelessWidget {
     required this.title,
     required this.author,
     required this.publishedTime,
-    required this.sourceID,
   });
   final String image;
   final String title;
   final String author;
   final String publishedTime;
-  final String sourceID;
   DateTime? formatedDate;
 
   @override
@@ -80,20 +78,7 @@ class NewsItem extends StatelessWidget {
                 ),
               ),
 
-              // published at
-              // if(languageProvider.isArabic())...[
-
-              //    Text(
-              //   mapTimeAgo.keys.first == "minutes"
-              //       ? "${AppLocalizations.of(context)!.minutes_ago} ${mapTimeAgo.values.first}"
-              //       : mapTimeAgo.keys.first == "hours"
-              //       ? "${AppLocalizations.of(context)!.hours_ago} ${mapTimeAgo.values.first}"
-              //       : "${AppLocalizations.of(context)!.days_ago} ${mapTimeAgo.values.first}",
-
-              //   style: AppStyles.medium12grey,
-              // ),
-              // ],
-              // else ...[]
+              // publishedTime
               languageProvider.isArabic()
                   ? Text(
                     mapTimeAgo.keys.first == "minutes"

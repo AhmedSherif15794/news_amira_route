@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_amira_route/Api/api_manager.dart';
 import 'package:news_amira_route/UI/home/category_details/widgets/news_bottom_sheet.dart';
 import 'package:news_amira_route/UI/home/category_details/widgets/news_item.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:news_amira_route/models/news_response_model.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:news_amira_route/utils/app_colors.dart';
 
 // ignore: must_be_immutable
@@ -17,13 +17,69 @@ class NewsWidget extends StatefulWidget {
 }
 
 class _NewsWidgetState extends State<NewsWidget> {
+  int page = 1;
+  bool isLoading = false;
+  ScrollController scrollController = ScrollController();
+  List<Article> articles = [];
+  late Future<NewsResponseModel?> firstApiFuture;
+
+  @override
+  void initState() {
+    firstApiFuture = ApiManager.getNews(
+      sourceId: widget.source.id ?? '',
+      page: page,
+    );
+
+    scrollController.addListener(() {
+      if (scrollController.position.atEdge &&
+          scrollController.position.pixels != 0 &&
+          !isLoading) {
+        loadMore();
+      }
+    });
+    super.initState();
+  }
+
+  void loadMore() {
+    isLoading = true;
+    setState(() {
+      page++;
+      ApiManager.getNews(sourceId: widget.source.id ?? '', page: page).then((
+        value,
+      ) {
+        if (value != null &&
+            value.articles != null &&
+            value.articles!.isNotEmpty) {
+          setState(() {
+            articles.addAll(value.articles ?? []);
+            isLoading = false;
+          });
+        } else {
+          isLoading = false;
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<NewsResponseModel?>(
-      future: ApiManager.getNews(widget.source.id ?? ''),
+      future: firstApiFuture,
+      //  ApiManager.getNews(
+      //   sourceId: widget.source.sourceId ?? '',
+      //   pageSize: 10,
+      //   page: 100,
+      // ),
       builder: (context, snapshot) {
         // news loading
-        if (snapshot.connectionState == ConnectionState.waiting) {
+        if (snapshot.connectionState == ConnectionState.waiting &&
+            articles.isEmpty) {
           return Center(child: CircularProgressIndicator());
         }
         // news error response
@@ -37,7 +93,10 @@ class _NewsWidgetState extends State<NewsWidget> {
 
               ElevatedButton(
                 onPressed: () {
-                  ApiManager.getNews(widget.source.id ?? '');
+                  firstApiFuture = ApiManager.getNews(
+                    sourceId: widget.source.id ?? '',
+                    page: page,
+                  );
                   setState(() {});
                 },
                 child: Text(AppLocalizations.of(context)!.try_again),
@@ -55,7 +114,10 @@ class _NewsWidgetState extends State<NewsWidget> {
               ),
               ElevatedButton(
                 onPressed: () {
-                  ApiManager.getNews(widget.source.id ?? '');
+                  ApiManager.getNews(
+                    sourceId: widget.source.id ?? '',
+                    page: page,
+                  );
                   setState(() {});
                 },
                 child: Text(AppLocalizations.of(context)!.try_again),
@@ -65,6 +127,7 @@ class _NewsWidgetState extends State<NewsWidget> {
         }
 
         List<Article> newsList = snapshot.data?.articles ?? [];
+
         if (newsList.isEmpty) {
           return Column(
             children: [
@@ -76,36 +139,45 @@ class _NewsWidgetState extends State<NewsWidget> {
             ],
           );
         }
+        if (articles.isEmpty) {
+          articles.addAll(newsList);
+        }
+
+        // The data
         return Expanded(
           child: ListView.separated(
-            itemCount: newsList.length,
+            controller: scrollController,
+
+            itemCount: articles.length + 1,
 
             separatorBuilder: (context, index) => SizedBox(height: 16.h),
 
             itemBuilder: (context, index) {
-              return GestureDetector(
-                onTap: () {
-                  showModalBottomSheet(
-                    backgroundColor: AppColors.transparent,
-                    isScrollControlled: true,
-                    context: context,
-                    builder: (context) {
-                      return NewsBottomSheet(
-                        description: newsList[index].description ?? "",
-                        image: newsList[index].urlToImage!,
-                        url: newsList[index].url ?? "",
-                      );
-                    },
-                  );
-                },
-                child: NewsItem(
-                  image: newsList[index].urlToImage ?? "",
-                  title: newsList[index].title ?? "",
-                  author: newsList[index].author ?? "",
-                  publishedTime: newsList[index].publishedAt ?? '',
-                  sourceID: newsList[index].source!.id!,
-                ),
-              );
+              if (index < articles.length) {
+                return GestureDetector(
+                  onTap: () {
+                    showModalBottomSheet(
+                      backgroundColor: AppColors.transparent,
+                      isScrollControlled: true,
+                      context: context,
+                      builder: (context) {
+                        return NewsBottomSheet(
+                          description: articles[index].description ?? "",
+                          image: articles[index].urlToImage!,
+                          url: articles[index].url ?? "",
+                        );
+                      },
+                    );
+                  },
+                  child: NewsItem(
+                    image: articles[index].urlToImage ?? "",
+                    title: articles[index].title ?? "",
+                    author: articles[index].author ?? "",
+                    publishedTime: articles[index].publishedAt ?? '',
+                  ),
+                );
+              }
+              return Center(child: CircularProgressIndicator());
             },
           ),
         );

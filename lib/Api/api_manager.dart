@@ -4,13 +4,62 @@ import 'package:news_amira_route/Api/api_constants.dart';
 import 'package:news_amira_route/Api/end_points.dart';
 import 'package:news_amira_route/models/news_response_model.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
+import 'package:news_amira_route/models/the_news_api_news_model.dart';
+import 'package:news_amira_route/models/the_news_api_source_model.dart';
 
 class ApiManager {
   // https://newsapi.org/v2/top-headlines/sources?apiKey=a85bfb7c884840f0962ccad1cd7c8d64&category=science
+  /*
+  https://api.thenewsapi.com/v1/news/sources?
+  api_token=dUgDaW5sCMLJcH8PyxyDfkigr2A5yXvCjZGbSl0x
+  &language=ar 
+  */
 
-  static Future<SourceResponseModel?> getSources(String categoryId) async {
+  // second api
+  static Future<TheNewsApiSourceModel?> getTheNewsApiSources({
+    required String categoryId,
+    required String languageCode,
+  }) async {
+    Uri url =
+        Uri.https(ApiConstants.apiNewsBaseUrl, EndPoints.newsApiSourcesApi, {
+          "api_token": ApiConstants.secondapiToken,
+          "categories": categoryId,
+          "language": languageCode,
+        });
+    http.Response response = await http.get(url);
+    try {
+      Map<String, dynamic> json = jsonDecode(response.body);
+      return TheNewsApiSourceModel.fromJson(json);
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  // second api
+  static Future<TheNewsApiNewsModel?> getTheNewsApiNews({
+    required String sourceId,
+    required int page,
+  }) async {
+    Uri url = Uri.https(ApiConstants.apiNewsBaseUrl, EndPoints.newsApiNewsApi, {
+      "api_token": ApiConstants.secondapiToken,
+      "source_ids": sourceId,
+      "page": page.toString(),
+    });
+    http.Response response = await http.get(url);
+    try {
+      Map<String, dynamic> json = jsonDecode(response.body);
+      return TheNewsApiNewsModel.fromJson(json);
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  // first api
+  static Future<SourceResponseModel?> getSources({
+    required String categoryId,
+  }) async {
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.sourcesApi, {
-      "apiKey": ApiConstants.secondApiKey,
+      "apiKey": ApiConstants.khaledApiKey,
       "category": categoryId,
     });
     http.Response response = await http.get(url);
@@ -27,10 +76,16 @@ class ApiManager {
     }
   }
 
-  static Future<NewsResponseModel?> getNews(String sourceId) async {
+  // first api
+  static Future<NewsResponseModel?> getNews({
+    required String sourceId,
+    required int page,
+  }) async {
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.newsApi, {
-      "apiKey": ApiConstants.secondApiKey,
+      "apiKey": ApiConstants.khaledApiKey,
       "sources": sourceId,
+      "page": page.toString(),
+      "pageSize": 10.toString(),
     });
     http.Response response = await http.get(url);
 
