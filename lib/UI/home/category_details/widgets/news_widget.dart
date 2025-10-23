@@ -25,7 +25,7 @@ class _NewsWidgetState extends State<NewsWidget> {
 
   @override
   void initState() {
-    firstApiFuture = ApiManager.getNews(
+    firstApiFuture = ApiManager.getNewsBySource(
       sourceId: widget.source.id ?? '',
       page: page,
     );
@@ -44,9 +44,10 @@ class _NewsWidgetState extends State<NewsWidget> {
     isLoading = true;
     setState(() {
       page++;
-      ApiManager.getNews(sourceId: widget.source.id ?? '', page: page).then((
-        value,
-      ) {
+      ApiManager.getNewsBySource(
+        sourceId: widget.source.id ?? '',
+        page: page,
+      ).then((value) {
         if (value != null &&
             value.articles != null &&
             value.articles!.isNotEmpty) {
@@ -93,7 +94,7 @@ class _NewsWidgetState extends State<NewsWidget> {
 
               ElevatedButton(
                 onPressed: () {
-                  firstApiFuture = ApiManager.getNews(
+                  firstApiFuture = ApiManager.getNewsBySource(
                     sourceId: widget.source.id ?? '',
                     page: page,
                   );
@@ -114,7 +115,7 @@ class _NewsWidgetState extends State<NewsWidget> {
               ),
               ElevatedButton(
                 onPressed: () {
-                  ApiManager.getNews(
+                  ApiManager.getNewsBySource(
                     sourceId: widget.source.id ?? '',
                     page: page,
                   );

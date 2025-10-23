@@ -25,7 +25,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
 
       child: FutureBuilder<SourceResponseModel?>(
-        future: ApiManager.getSources(
+        future: ApiManager.getSourcesByCategory(
           categoryId: widget.categoryModel.id,
           // languageCode: langProvider.language.languageCode,
         ),
@@ -67,7 +67,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    ApiManager.getSources(
+                    ApiManager.getSourcesByCategory(
                       categoryId: widget.categoryModel.id,
                       // languageCode: langProvider.language.languageCode,
                     );
@@ -83,7 +83,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
 
           return RefreshIndicator(
             onRefresh: () async {
-              await ApiManager.getSources(
+              await ApiManager.getSourcesByCategory(
                 categoryId: widget.categoryModel.id,
                 // languageCode: langProvider.language.languageCode,
               );

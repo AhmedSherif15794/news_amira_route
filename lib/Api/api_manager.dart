@@ -55,7 +55,7 @@ class ApiManager {
   }
 
   // first api
-  static Future<SourceResponseModel?> getSources({
+  static Future<SourceResponseModel?> getSourcesByCategory({
     required String categoryId,
   }) async {
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.sourcesApi, {
@@ -77,7 +77,7 @@ class ApiManager {
   }
 
   // first api
-  static Future<NewsResponseModel?> getNews({
+  static Future<NewsResponseModel?> getNewsBySource({
     required String sourceId,
     required int page,
   }) async {
@@ -85,7 +85,27 @@ class ApiManager {
       "apiKey": ApiConstants.khaledApiKey,
       "sources": sourceId,
       "page": page.toString(),
-      "pageSize": 10.toString(),
+      "pageSize": 20.toString(),
+    });
+    http.Response response = await http.get(url);
+
+    try {
+      var json = jsonDecode(response.body);
+      return NewsResponseModel.fromJson(json);
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  static Future<NewsResponseModel?> getNewsByquery({
+    required int page,
+    required String query,
+  }) async {
+    Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.newsApi, {
+      "apiKey": ApiConstants.khaledApiKey,
+      "q": query,
+      "page": page.toString(),
+      "pageSize": 20.toString(),
     });
     http.Response response = await http.get(url);
 

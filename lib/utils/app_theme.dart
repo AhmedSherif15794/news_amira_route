@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_amira_route/utils/app_colors.dart';
+import 'package:news_amira_route/utils/app_functions.dart';
 import 'package:news_amira_route/utils/app_styles.dart';
 
 class AppTheme {
@@ -34,6 +35,21 @@ class AppTheme {
         textStyle: AppStyles.medium20black,
         padding: EdgeInsets.all(18.r),
       ),
+    ),
+
+    inputDecorationTheme: InputDecorationTheme(
+      border: AppFunctions.buildDecorationBorder(borderColor: AppColors.black),
+      enabledBorder: AppFunctions.buildDecorationBorder(
+        borderColor: AppColors.black,
+      ),
+      focusedBorder: AppFunctions.buildDecorationBorder(
+        borderColor: AppColors.black,
+      ),
+
+      hintStyle: AppStyles.medium20black,
+
+      labelStyle: AppStyles.medium20black,
+      iconColor: AppColors.black,
     ),
 
     textTheme: TextTheme(
@@ -76,6 +92,21 @@ class AppTheme {
         textStyle: AppStyles.medium20white,
         padding: EdgeInsets.all(18.r),
       ),
+    ),
+
+    inputDecorationTheme: InputDecorationTheme(
+      border: AppFunctions.buildDecorationBorder(borderColor: AppColors.white),
+      enabledBorder: AppFunctions.buildDecorationBorder(
+        borderColor: AppColors.white,
+      ),
+      focusedBorder: AppFunctions.buildDecorationBorder(
+        borderColor: AppColors.white,
+      ),
+
+      hintStyle: AppStyles.medium20white,
+
+      labelStyle: AppStyles.medium20white,
+      iconColor: AppColors.white,
     ),
 
     textTheme: TextTheme(

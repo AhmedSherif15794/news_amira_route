@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_amira_route/UI/home/home_view.dart';
+import 'package:news_amira_route/UI/search/search_view.dart';
 import 'package:news_amira_route/caching/shared_prefs.dart';
 import 'package:news_amira_route/providers/app_language_provider.dart';
 import 'package:news_amira_route/providers/app_theme_provider.dart';
@@ -43,8 +44,12 @@ class MyApp extends StatelessWidget {
       builder:
           (context, child) => MaterialApp(
             // routes
-            routes: {AppRoutes.homeview: (context) => HomeView()},
-            initialRoute: AppRoutes.homeview,
+            routes: {
+              AppRoutes.homeView: (context) => HomeView(),
+              AppRoutes.serachView: (context) => SearchView(),
+            },
+
+            initialRoute: AppRoutes.homeView,
 
             // localization
             localizationsDelegates: AppLocalizations.localizationsDelegates,
