@@ -1,6 +1,7 @@
 // ignore_for_file: must_be_immutable
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_amira_route/UI/home/home_view.dart';
 import 'package:news_amira_route/UI/search/search_view.dart';
@@ -10,13 +11,14 @@ import 'package:news_amira_route/providers/app_theme_provider.dart';
 import 'package:news_amira_route/utils/app_routes.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:news_amira_route/utils/app_theme.dart';
+import 'package:news_amira_route/utils/my_bloc_observer.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await ScreenUtil.ensureScreenSize();
   await SharedPrefs.init();
-
+  Bloc.observer = MyBlocObserver();
   runApp(
     MultiProvider(
       providers: [
