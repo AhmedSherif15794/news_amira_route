@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_amira_route/Api/api_manager.dart';
+import 'package:news_amira_route/UI/home/category_details/news/cubit/news_cubit.dart';
+import 'package:news_amira_route/UI/home/category_details/news/cubit/news_states.dart';
 import 'package:news_amira_route/UI/home/category_details/news/widgets/news_bottom_sheet.dart';
 import 'package:news_amira_route/UI/home/category_details/news/widgets/news_item.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:news_amira_route/models/news_response_model.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
 import 'package:news_amira_route/utils/app_colors.dart';
 
@@ -17,157 +18,84 @@ class NewsWidget extends StatefulWidget {
 }
 
 class _NewsWidgetState extends State<NewsWidget> {
-  int page = 1;
-  bool isLoading = false;
-  ScrollController scrollController = ScrollController();
-  List<Article> articles = [];
-  late Future<NewsResponseModel?> firstApiFuture;
+  NewsCubit viewModel = NewsCubit();
 
   @override
   void initState() {
-    firstApiFuture = ApiManager.getNewsBySource(
-      sourceId: widget.source.id ?? '',
-      page: page,
-    );
+    viewModel.getNewsBySource(sourceId: widget.source.id!);
 
-    scrollController.addListener(() {
-      if (scrollController.position.atEdge &&
-          scrollController.position.pixels != 0 &&
-          !isLoading) {
-        loadMore();
+    viewModel.scrollController.addListener(() {
+      if (viewModel.scrollController.position.atEdge &&
+          viewModel.scrollController.position.pixels != 0 &&
+          !viewModel.isLoading) {
+        viewModel.getNewsBySource(sourceId: widget.source.id!, loadMore: true);
       }
     });
     super.initState();
   }
 
-  void loadMore() {
-    isLoading = true;
-    setState(() {
-      page++;
-      ApiManager.getNewsBySource(
-        sourceId: widget.source.id ?? '',
-        page: page,
-      ).then((value) {
-        if (value != null &&
-            value.articles != null &&
-            value.articles!.isNotEmpty) {
-          setState(() {
-            articles.addAll(value.articles ?? []);
-            isLoading = false;
-          });
-        } else {
-          isLoading = false;
-        }
-      });
-    });
-  }
-
   @override
   void didUpdateWidget(covariant NewsWidget oldWidget) {
     if (oldWidget.source.id != widget.source.id) {
-      articles = [];
-      page = 1;
-      firstApiFuture = ApiManager.getNewsBySource(
-        sourceId: widget.source.id ?? '',
-        page: page,
-      );
+      viewModel.allArticles = [];
+      viewModel.page = 1;
+      viewModel.getNewsBySource(sourceId: widget.source.id!);
     }
     super.didUpdateWidget(oldWidget);
   }
 
   @override
   void dispose() {
-    scrollController.dispose();
+    viewModel.close();
+    viewModel.scrollController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<NewsResponseModel?>(
-      future: firstApiFuture,
-      //  ApiManager.getNews(
-      //   sourceId: widget.source.sourceId ?? '',
-      //   pageSize: 10,
-      //   page: 100,
-      // ),
-      builder: (context, snapshot) {
-        // news loading
-        if (snapshot.connectionState == ConnectionState.waiting &&
-            articles.isEmpty) {
-          return Center(child: CircularProgressIndicator());
-        }
-        // news error response
-        if (snapshot.hasError) {
+    return BlocBuilder<NewsCubit, NewsState>(
+      bloc: viewModel,
+      builder: (context, state) {
+        // error
+        if (state is NewsErrorState) {
           return Column(
             children: [
               Text(
-                AppLocalizations.of(context)!.oops_something_went_wrong,
+                state.errorMessage,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
 
               ElevatedButton(
                 onPressed: () {
-                  firstApiFuture = ApiManager.getNewsBySource(
-                    sourceId: widget.source.id ?? '',
-                    page: page,
-                  );
-                  setState(() {});
+                  viewModel.getNewsBySource(sourceId: widget.source.id!);
                 },
                 child: Text(AppLocalizations.of(context)!.try_again),
               ),
             ],
           );
         }
-        // error response
-        if (snapshot.data?.status != 'ok') {
-          return Column(
-            children: [
-              Text(
-                snapshot.data!.message!,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  ApiManager.getNewsBySource(
-                    sourceId: widget.source.id ?? '',
-                    page: page,
-                  );
-                  setState(() {});
-                },
-                child: Text(AppLocalizations.of(context)!.try_again),
-              ),
-            ],
-          );
-        }
+        // success
+        else if (state is NewsSuccessState) {
+          if (state.newslist.isEmpty) {
+            return Column(
+              children: [
+                SizedBox(height: MediaQuery.of(context).size.height * 0.4),
+                Text(
+                  AppLocalizations.of(context)!.no_news_right_now,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+              ],
+            );
+          }
+          return ListView.separated(
+            controller: viewModel.scrollController,
 
-        List<Article> newsList = snapshot.data?.articles ?? [];
-
-        if (newsList.isEmpty) {
-          return Column(
-            children: [
-              SizedBox(height: MediaQuery.of(context).size.height * 0.4),
-              Text(
-                AppLocalizations.of(context)!.no_news_right_now,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            ],
-          );
-        }
-        if (articles.isEmpty) {
-          articles.addAll(newsList);
-        }
-
-        // The data
-        return Expanded(
-          child: ListView.separated(
-            controller: scrollController,
-
-            itemCount: articles.length + 1,
+            itemCount: state.newslist.length + 1,
 
             separatorBuilder: (context, index) => SizedBox(height: 16.h),
 
             itemBuilder: (context, index) {
-              if (index < articles.length) {
+              if (index < state.newslist.length) {
                 return GestureDetector(
                   onTap: () {
                     showModalBottomSheet(
@@ -176,25 +104,29 @@ class _NewsWidgetState extends State<NewsWidget> {
                       context: context,
                       builder: (context) {
                         return NewsBottomSheet(
-                          description: articles[index].description ?? "",
-                          image: articles[index].urlToImage!,
-                          url: articles[index].url ?? "",
+                          description: state.newslist[index].description ?? "",
+                          image: state.newslist[index].urlToImage!,
+                          url: state.newslist[index].url ?? "",
                         );
                       },
                     );
                   },
                   child: NewsItem(
-                    image: articles[index].urlToImage ?? "",
-                    title: articles[index].title ?? "",
-                    author: articles[index].author ?? "",
-                    publishedTime: articles[index].publishedAt ?? '',
+                    image: state.newslist[index].urlToImage ?? "",
+                    title: state.newslist[index].title ?? "",
+                    author: state.newslist[index].author ?? "",
+                    publishedTime: state.newslist[index].publishedAt ?? '',
                   ),
                 );
               }
               return Center(child: CircularProgressIndicator());
             },
-          ),
-        );
+          );
+        }
+        // loading
+        else {
+          return Center(child: CircularProgressIndicator());
+        }
       },
     );
   }
