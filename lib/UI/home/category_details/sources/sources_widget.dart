@@ -82,7 +82,11 @@ class _SourcesWidgetState extends State<SourcesWidget> {
                     },
                   ),
                   // news
-                  NewsWidget(source: state.sourcesList[currentTabIndex]),
+                  Expanded(
+                    child: NewsWidget(
+                      source: state.sourcesList[currentTabIndex],
+                    ),
+                  ),
                 ],
               ),
             );
@@ -93,88 +97,3 @@ class _SourcesWidgetState extends State<SourcesWidget> {
     );
   }
 }
-      
-
-      // FutureBuilder<SourceResponseModel?>(
-      //   future: ApiManager.getSourcesByCategory(
-      //     categoryId: widget.categoryModel.id,
-      //   ),
-
-      //   builder: (context, snapshot) {
-      //     // loading
-      //     if (snapshot.connectionState == ConnectionState.waiting) {
-      //       return Center(child: CircularProgressIndicator());
-      //     }
-      //     // error
-      //     if (snapshot.hasError) {
-      //       return Column(
-      //         children: [
-      //           Text(
-      //             AppLocalizations.of(context)!.oops_something_went_wrong,
-      //             style: Theme.of(context).textTheme.bodyLarge,
-      //           ),
-
-      //           ElevatedButton(
-      //             onPressed: () {
-      //               ApiManager.getSourcesByCategory(
-      //                 categoryId: widget.categoryModel.id,
-      //               );
-      //               setState(() {});
-      //             },
-      //             child: Text(AppLocalizations.of(context)!.try_again),
-      //           ),
-      //         ],
-      //       );
-      //     }
-      //     // error response
-      //     if (snapshot.data!.status != 'ok') {
-      //       return Column(
-      //         children: [
-      //           Text(
-      //             snapshot.data!.message!,
-      //             style: Theme.of(context).textTheme.bodyLarge,
-      //           ),
-      //           ElevatedButton(
-      //             onPressed: () {
-      //               ApiManager.getSourcesByCategory(
-      //                 categoryId: widget.categoryModel.id,
-      //               );
-      //               setState(() {});
-      //             },
-      //             child: Text(AppLocalizations.of(context)!.try_again),
-      //           ),
-      //         ],
-      //       );
-      //     }
-
-      //     List<Source> sources = snapshot.data?.sources ?? [];
-
-      //     return RefreshIndicator(
-      //       onRefresh: () async {
-      //         await ApiManager.getSourcesByCategory(
-      //           categoryId: widget.categoryModel.id,
-      //         );
-      //         setState(() {});
-      //       },
-      //       backgroundColor: Theme.of(context).primaryColor,
-      //       color: Theme.of(context).scaffoldBackgroundColor,
-
-      //       child: Column(
-      //         children: [
-      //           // Source tabs
-      //           SourcesTabWidget(
-      //             currentTabIndex: currentTabIndex,
-      //             sources: sources,
-      //             onTap: (sourcesTabWidgetsCurrentTab) {
-      //               currentTabIndex = sourcesTabWidgetsCurrentTab;
-      //               setState(() {});
-      //             },
-      //           ),
-      //           // news
-      //           NewsWidget(source: sources[currentTabIndex]),
-      //         ],
-      //       ),
-      //     );
-      //   },
-      // ),
-    
