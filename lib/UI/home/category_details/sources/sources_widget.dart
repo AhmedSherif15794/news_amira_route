@@ -51,7 +51,6 @@ class _SourcesWidgetState extends State<SourcesWidget> {
                     viewModel.getSourcesByCategoryId(
                       categoryId: widget.categoryModel.id,
                     );
-                    setState(() {});
                   },
                   child: Text(AppLocalizations.of(context)!.try_again),
                 ),
@@ -65,7 +64,6 @@ class _SourcesWidgetState extends State<SourcesWidget> {
                 viewModel.getSourcesByCategoryId(
                   categoryId: widget.categoryModel.id,
                 );
-                setState(() {});
               },
               backgroundColor: Theme.of(context).primaryColor,
               color: Theme.of(context).scaffoldBackgroundColor,
