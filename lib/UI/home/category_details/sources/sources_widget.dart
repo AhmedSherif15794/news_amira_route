@@ -16,7 +16,6 @@ class SourcesWidget extends StatefulWidget {
 }
 
 class _SourcesWidgetState extends State<SourcesWidget> {
-  int currentTabIndex = 0;
   SourcesCubit viewModel = SourcesCubit();
 
   @override
@@ -72,17 +71,14 @@ class _SourcesWidgetState extends State<SourcesWidget> {
                 children: [
                   // Source tabs
                   SourcesTabWidget(
-                    currentTabIndex: currentTabIndex,
+                    currentTabIndex: viewModel.sourceTapIndex,
                     sources: state.sourcesList,
-                    onTap: (sourcesTabWidgetsCurrentTab) {
-                      currentTabIndex = sourcesTabWidgetsCurrentTab;
-                      setState(() {});
-                    },
+                    onTap: viewModel.onSourceTap,
                   ),
                   // news
                   Expanded(
                     child: NewsWidget(
-                      source: state.sourcesList[currentTabIndex],
+                      source: state.sourcesList[viewModel.sourceTapIndex],
                     ),
                   ),
                 ],
