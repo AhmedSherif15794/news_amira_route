@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_amira_route/Api/api_manager.dart';
 import 'package:news_amira_route/UI/home/category_details/news/cubit/news_states.dart';
+import 'package:news_amira_route/data/repository/news/repository/news_repository.dart';
 import 'package:news_amira_route/models/news_response_model.dart';
 
 class NewsCubit extends Cubit<NewsState> {
-  NewsCubit() : super(NewsLoadingState());
+  NewsRepository newsRepository;
+
+  NewsCubit({required this.newsRepository}) : super(NewsLoadingState());
 
   // hold data , handle logic
 
@@ -26,7 +28,7 @@ class NewsCubit extends Cubit<NewsState> {
         page = 1;
         allArticles = [];
         emit(NewsLoadingState());
-        var response = await ApiManager.getNewsBySource(
+        var response = await newsRepository.getNewsBySource(
           sourceId: sourceId,
           page: page,
         );
@@ -46,7 +48,7 @@ class NewsCubit extends Cubit<NewsState> {
         isLoading = true;
         page++;
 
-        var response = await ApiManager.getNewsBySource(
+        var response = await newsRepository.getNewsBySource(
           sourceId: sourceId,
           page: page,
         );

@@ -55,7 +55,7 @@ class ApiManager {
   }
 
   // first api
-  static Future<SourceResponseModel?> getSourcesByCategory({
+  Future<SourceResponseModel?> getSourcesByCategory({
     required String categoryId,
   }) async {
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.sourcesApi, {
@@ -77,7 +77,7 @@ class ApiManager {
   }
 
   // first api
-  static Future<NewsResponseModel?> getNewsBySource({
+  Future<NewsResponseModel?> getNewsBySource({
     required String sourceId,
     required int page,
   }) async {

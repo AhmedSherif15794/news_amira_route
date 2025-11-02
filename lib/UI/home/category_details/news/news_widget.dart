@@ -6,6 +6,7 @@ import 'package:news_amira_route/UI/home/category_details/news/cubit/news_states
 import 'package:news_amira_route/UI/home/category_details/news/widgets/news_bottom_sheet.dart';
 import 'package:news_amira_route/UI/home/category_details/news/widgets/news_item.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:news_amira_route/di/di.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
 import 'package:news_amira_route/utils/app_colors.dart';
 
@@ -18,7 +19,7 @@ class NewsWidget extends StatefulWidget {
 }
 
 class _NewsWidgetState extends State<NewsWidget> {
-  NewsCubit viewModel = NewsCubit();
+  NewsCubit viewModel = NewsCubit(newsRepository: injectNewsRepository());
 
   @override
   void initState() {

@@ -1,10 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_amira_route/Api/api_manager.dart';
 import 'package:news_amira_route/UI/home/category_details/sources/cubit/sources_states.dart';
+import 'package:news_amira_route/data/repository/sources/repository/sources_repository.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
 
 class SourcesCubit extends Cubit<SourcesStates> {
-  SourcesCubit() : super(SourceLoadingState());
+  SourcesRepository sourcesRepository;
+  // constructor injection
+  SourcesCubit({required this.sourcesRepository}) : super(SourceLoadingState());
 
   // hold data - handle logic
 
@@ -13,7 +15,7 @@ class SourcesCubit extends Cubit<SourcesStates> {
   void getSourcesByCategoryId({required String categoryId}) async {
     try {
       emit(SourceLoadingState());
-      var response = await ApiManager.getSourcesByCategory(
+      var response = await sourcesRepository.getSourcesByCategoryId(
         categoryId: categoryId,
       );
       // Error

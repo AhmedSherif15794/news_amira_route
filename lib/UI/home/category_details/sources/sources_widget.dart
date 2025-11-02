@@ -5,6 +5,7 @@ import 'package:news_amira_route/UI/home/category_details/news/news_widget.dart'
 import 'package:news_amira_route/UI/home/category_details/sources/cubit/sources_cubit.dart';
 import 'package:news_amira_route/UI/home/category_details/sources/cubit/sources_states.dart';
 import 'package:news_amira_route/UI/home/category_details/sources/widgets/sources_tab_widget.dart';
+import 'package:news_amira_route/di/di.dart';
 import 'package:news_amira_route/models/category_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -16,7 +17,9 @@ class SourcesWidget extends StatefulWidget {
 }
 
 class _SourcesWidgetState extends State<SourcesWidget> {
-  SourcesCubit viewModel = SourcesCubit();
+  SourcesCubit viewModel = SourcesCubit(
+    sourcesRepository: injectSourcesRepository(),
+  );
 
   @override
   void initState() {
