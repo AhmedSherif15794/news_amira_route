@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_amira_route/UI/home/category_details/sources/cubit/sources_states.dart';
 import 'package:news_amira_route/data/repository/sources/repository/sources_repository.dart';
@@ -29,7 +31,8 @@ class SourcesCubit extends Cubit<SourcesStates> {
       }
     } catch (e) {
       // Error
-      emit(SourceErrorState(errorMessage: e.toString()));
+      log(e.toString());
+      emit(SourceErrorState(errorMessage: "Oops, something went wrong"));
     }
   }
 

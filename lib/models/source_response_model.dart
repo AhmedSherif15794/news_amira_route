@@ -1,9 +1,18 @@
-class SourceResponseModel {
+import 'package:hive/hive.dart';
+
+part 'source_response_model.g.dart';
+
+@HiveType(typeId: 1)
+class SourceResponseModel extends HiveObject {
   // success
+  @HiveField(0)
   String? status;
+  @HiveField(2)
   List<Source>? sources;
   // error
+  @HiveField(3)
   String? code;
+  @HiveField(4)
   String? message;
 
   SourceResponseModel({this.status, this.sources, this.code, this.message});
@@ -32,13 +41,21 @@ class SourceResponseModel {
   }
 }
 
+@HiveType(typeId: 2)
 class Source {
+  @HiveField(0)
   String? id;
+  @HiveField(1)
   String? name;
+  @HiveField(2)
   String? description;
+  @HiveField(3)
   String? url;
+  @HiveField(4)
   String? category;
+  @HiveField(5)
   String? language;
+  @HiveField(6)
   String? country;
 
   Source({
