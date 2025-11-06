@@ -6,6 +6,7 @@ import 'package:hive/hive.dart';
 import 'package:news_amira_route/UI/home/home_view.dart';
 import 'package:news_amira_route/UI/search/search_view.dart';
 import 'package:news_amira_route/caching/shared_prefs.dart';
+import 'package:news_amira_route/models/news_response_model.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
 import 'package:news_amira_route/providers/app_language_provider.dart';
 import 'package:news_amira_route/providers/app_theme_provider.dart';
@@ -25,6 +26,8 @@ void main() async {
   Hive.init(savingFolder.path);
   Hive.registerAdapter(SourceResponseModelAdapter());
   Hive.registerAdapter(SourceAdapter());
+  Hive.registerAdapter(NewsResponseModelAdapter());
+  Hive.registerAdapter(ArticleAdapter());
   Bloc.observer = MyBlocObserver();
   runApp(
     MultiProvider(

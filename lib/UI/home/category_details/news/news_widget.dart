@@ -1,3 +1,4 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,10 +26,14 @@ class _NewsWidgetState extends State<NewsWidget> {
   void initState() {
     viewModel.getNewsBySource(sourceId: widget.source.id!);
 
-    viewModel.scrollController.addListener(() {
+    viewModel.scrollController.addListener(() async {
+      final List<ConnectivityResult> connectivityResult =
+          await (Connectivity().checkConnectivity());
+      // no internet => local
       if (viewModel.scrollController.position.atEdge &&
           viewModel.scrollController.position.pixels != 0 &&
-          !viewModel.isLoading) {
+          !viewModel.isLoading &&
+          !connectivityResult.contains(ConnectivityResult.none)) {
         viewModel.getNewsBySource(sourceId: widget.source.id!, loadMore: true);
       }
     });

@@ -5,6 +5,8 @@
 // Sources source model     => Api Manager
 
 import 'package:news_amira_route/Api/api_manager.dart';
+import 'package:news_amira_route/data/repository/news/data_sources/local/impl/news_local_data_source_impl.dart';
+import 'package:news_amira_route/data/repository/news/data_sources/local/news_local_data_source.dart';
 import 'package:news_amira_route/data/repository/news/data_sources/remote/impl/news_remote_data_source_impl.dart';
 import 'package:news_amira_route/data/repository/news/data_sources/remote/news_remote_data_source.dart';
 import 'package:news_amira_route/data/repository/news/repository/impl/news_repository_impl.dart';
@@ -40,9 +42,16 @@ ApiManager injectApiManager() {
 }
 
 NewsRepository injectNewsRepository() {
-  return NewsRepositoryImpl(newsRemoteDataSource: injectNewsRemoteDataSource());
+  return NewsRepositoryImpl(
+    newsRemoteDataSource: injectNewsRemoteDataSource(),
+    newsLocalDataSource: injectNewsLocalDataSource(),
+  );
 }
 
 NewsRemoteDataSource injectNewsRemoteDataSource() {
   return NewsRemoteDataSourceHttpImpl(apiManager: injectApiManager());
+}
+
+NewsLocalDataSource injectNewsLocalDataSource() {
+  return NewsLocalDataSourceImpl();
 }

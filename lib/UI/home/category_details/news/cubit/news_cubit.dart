@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_amira_route/UI/home/category_details/news/cubit/news_states.dart';
@@ -64,7 +66,8 @@ class NewsCubit extends Cubit<NewsState> {
         }
       }
     } catch (e) {
-      emit(NewsErrorState(errorMessage: e.toString()));
+      log(e.toString());
+      emit(NewsErrorState(errorMessage: "Oops, something went wrong"));
     } finally {
       isLoading = false;
     }
