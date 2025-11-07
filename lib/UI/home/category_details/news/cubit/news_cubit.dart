@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_amira_route/UI/home/category_details/news/cubit/news_states.dart';
-import 'package:news_amira_route/data/repository/news/repository/news_repository.dart';
+import 'package:news_amira_route/data/news/repository/news_repository.dart';
 import 'package:news_amira_route/models/news_response_model.dart';
 
 class NewsCubit extends Cubit<NewsState> {

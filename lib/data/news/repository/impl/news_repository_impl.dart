@@ -1,7 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:news_amira_route/data/repository/news/data_sources/local/news_local_data_source.dart';
-import 'package:news_amira_route/data/repository/news/data_sources/remote/news_remote_data_source.dart';
-import 'package:news_amira_route/data/repository/news/repository/news_repository.dart';
+import 'package:news_amira_route/data/news/data_sources/local/news_local_data_source.dart';
+import 'package:news_amira_route/data/news/data_sources/remote/news_remote_data_source.dart';
+import 'package:news_amira_route/data/news/repository/news_repository.dart';
 import 'package:news_amira_route/models/news_response_model.dart';
 
 class NewsRepositoryImpl implements NewsRepository {
@@ -36,5 +36,14 @@ class NewsRepositoryImpl implements NewsRepository {
 
       return response;
     }
+  }
+
+  @override
+  Future<NewsResponseModel?> getNewsByQuery({
+    required String query,
+    required int page,
+  }) {
+    // remote only
+    return newsRemoteDataSource.getNewsByQuery(query: query, page: page);
   }
 }

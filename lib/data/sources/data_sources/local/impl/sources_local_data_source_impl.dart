@@ -1,5 +1,5 @@
 import 'package:hive/hive.dart';
-import 'package:news_amira_route/data/repository/sources/data_sources/local/sources_local_data_source.dart';
+import 'package:news_amira_route/data/sources/data_sources/local/sources_local_data_source.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
 
 class SourcesLocalDataSourceImpl implements SourcesLocalDataSource {

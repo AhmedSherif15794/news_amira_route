@@ -5,4 +5,9 @@ abstract class NewsRemoteDataSource {
     required String sourceId,
     required int page,
   });
+
+  Future<NewsResponseModel?> getNewsByQuery({
+    required String query,
+    required int page,
+  });
 }
