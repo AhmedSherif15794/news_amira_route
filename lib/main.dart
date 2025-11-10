@@ -48,7 +48,6 @@ class MyApp extends StatelessWidget {
     var themeProvider = Provider.of<AppThemeProvider>(context);
     var languageProvider = Provider.of<AppLanguageProvider>(context);
 
-    // themeProvider.getThemeMode();
     return ScreenUtilInit(
       designSize: Size(411.4, 866.3),
       minTextAdapt: true,

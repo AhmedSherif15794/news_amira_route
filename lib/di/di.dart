@@ -5,6 +5,8 @@
 // Sources source model     => Api Manager
 
 import 'package:news_amira_route/Api/api_manager.dart';
+import 'package:news_amira_route/data/categories/data_sources/local/impl/category_local_ds_impl.dart';
+import 'package:news_amira_route/data/categories/repository/impl/category_repository_impl.dart';
 import 'package:news_amira_route/data/news/data_sources/local/impl/news_local_data_source_impl.dart';
 import 'package:news_amira_route/data/news/data_sources/local/news_local_data_source.dart';
 import 'package:news_amira_route/data/news/data_sources/remote/impl/news_remote_data_source_impl.dart';
@@ -54,4 +56,12 @@ NewsRemoteDataSource injectNewsRemoteDataSource() {
 
 NewsLocalDataSource injectNewsLocalDataSource() {
   return NewsLocalDataSourceImpl();
+}
+
+CategoryRepositoryImpl injectCategoryRepositry() {
+  return CategoryRepositoryImpl(categoryLocalDS: injectCategoryLocalDS());
+}
+
+CategoryLocalDSImpl injectCategoryLocalDS() {
+  return CategoryLocalDSImpl();
 }

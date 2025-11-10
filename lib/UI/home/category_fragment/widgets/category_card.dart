@@ -54,6 +54,7 @@ class CategoryCard extends StatelessWidget {
                 children: [
                   //right arrow
                   if (index.isEven) ...[
+                    // view all
                     Padding(
                       padding: EdgeInsets.only(
                         left: 16.w,
