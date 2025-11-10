@@ -1,11 +1,15 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:news_amira_route/Api/api_manager.dart';
-import 'package:news_amira_route/UI/home/category_details/widgets/news_bottom_sheet.dart';
-import 'package:news_amira_route/UI/home/category_details/widgets/news_item.dart';
-import 'package:news_amira_route/models/news_response_model.dart';
+import 'package:news_amira_route/UI/home/category_details/news/widgets/news_bottom_sheet.dart';
+import 'package:news_amira_route/UI/home/category_details/news/widgets/news_item.dart';
+import 'package:news_amira_route/UI/search/cubit/search_cubit.dart';
+import 'package:news_amira_route/UI/search/cubit/search_states.dart';
+import 'package:news_amira_route/di/di.dart';
 import 'package:news_amira_route/utils/app_assets.dart';
 import 'package:news_amira_route/utils/app_colors.dart';
 
@@ -17,57 +21,29 @@ class SearchView extends StatefulWidget {
 }
 
 class _SearchViewState extends State<SearchView> {
-  TextEditingController searchController = TextEditingController();
-  ScrollController scrollController = ScrollController();
-  List<Article> articles = [];
-  int page = 1;
-  Future<NewsResponseModel?>? future;
-  bool isLoading = false;
+  SearchCubit viewModel = SearchCubit(newsRepository: injectNewsRepository());
 
   @override
   void initState() {
     super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      scrollController.addListener(() {
-        if (scrollController.position.pixels ==
-                scrollController.position.maxScrollExtent &&
-            !isLoading &&
-            future != null) {
-          loadMore();
-        }
-      });
-    });
-  }
-
-  void loadMore() {
-    setState(() {
-      page++;
-      isLoading = true;
-    });
-    ApiManager.getNewsByquery(page: page, query: searchController.text).then((
-      value,
-    ) {
-      if (value != null &&
-          value.articles != null &&
-          value.articles!.isNotEmpty) {
-        setState(() {
-          articles.addAll(value.articles ?? []);
-          isLoading = false;
-        });
-      } else {
-        setState(() {
-          isLoading = false;
-        });
+    viewModel.scrollController.addListener(() {
+      if (viewModel.scrollController.position.atEdge &&
+          viewModel.scrollController.position.pixels != 0 &&
+          !viewModel.isLoading) {
+        log("Pagenation On");
+        viewModel.getNewsByQuery(
+          query: viewModel.searchController.text,
+          loadMore: true,
+        );
       }
     });
-    setState(() {});
   }
 
   @override
   void dispose() {
-    scrollController.dispose();
-    searchController.dispose();
+    viewModel.scrollController.dispose();
+    viewModel.searchController.dispose();
+    viewModel.close();
     super.dispose();
   }
 
@@ -83,7 +59,7 @@ class _SearchViewState extends State<SearchView> {
             children: [
               // search
               TextField(
-                controller: searchController,
+                controller: viewModel.searchController,
                 style: Theme.of(context).textTheme.bodyLarge,
                 cursorColor: Theme.of(context).primaryColor,
                 keyboardType: TextInputType.webSearch,
@@ -133,91 +109,32 @@ class _SearchViewState extends State<SearchView> {
                   ),
                 ),
 
-                onSubmitted: (value) async {
-                  if (value.isEmpty) {
-                    future = null;
-                    articles.clear();
-                    setState(() {});
-                    return;
-                  }
-
-                  articles.clear();
-                  future = ApiManager.getNewsByquery(page: page, query: value);
-                  setState(() {});
+                onSubmitted: (value) {
+                  // search
+                  viewModel.getNewsByQuery(query: value);
                 },
               ),
 
-              if (future == null) ...[
-                SizedBox(height: 300.h),
-                Text(
-                  "Search for any news ",
-                  style: Theme.of(context).textTheme.displayLarge,
-                  textAlign: TextAlign.center,
-                ),
-              ],
-
-              // future builder
-              if (future != null) ...[
-                FutureBuilder<NewsResponseModel?>(
-                  future: future,
-                  builder: (context, snapshot) {
-                    // news loading
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return Center(child: CircularProgressIndicator());
-                    }
-                    // news error response
-                    if (snapshot.hasError) {
-                      return Column(
-                        children: [
-                          Text(
-                            AppLocalizations.of(
-                              context,
-                            )!.oops_something_went_wrong,
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-
-                          ElevatedButton(
-                            onPressed: () {
-                              future = ApiManager.getNewsByquery(
-                                page: page,
-                                query: searchController.text,
-                              );
-                              setState(() {});
-                            },
-                            child: Text(
-                              AppLocalizations.of(context)!.try_again,
-                            ),
-                          ),
-                        ],
-                      );
-                    }
-                    // error response
-                    if (snapshot.data?.status != 'ok') {
-                      return Column(
-                        children: [
-                          Text(
-                            snapshot.data!.message!,
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                          ElevatedButton(
-                            onPressed: () {
-                              future = ApiManager.getNewsByquery(
-                                page: page,
-                                query: searchController.text,
-                              );
-                              setState(() {});
-                            },
-                            child: Text(
-                              AppLocalizations.of(context)!.try_again,
-                            ),
-                          ),
-                        ],
-                      );
-                    }
-
-                    List<Article> newsList = snapshot.data?.articles ?? [];
-
-                    if (newsList.isEmpty) {
+              BlocBuilder<SearchCubit, SearchStates>(
+                bloc: viewModel,
+                builder: (context, state) {
+                  if (state is SearchInitialState) {
+                    // didn't search yet
+                    return Column(
+                      children: [
+                        SizedBox(height: 300.h),
+                        Text(
+                          state.initialMessage,
+                          style: Theme.of(context).textTheme.displayLarge,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    );
+                  }
+                  // success
+                  else if (state is SearchSuccessState) {
+                    // no data
+                    if (state.newsList.isEmpty) {
                       return Column(
                         children: [
                           SizedBox(
@@ -230,22 +147,17 @@ class _SearchViewState extends State<SearchView> {
                         ],
                       );
                     }
-
-                    if (articles.isEmpty) {
-                      articles.addAll(newsList);
-                    }
-
-                    // The data
+                    // the data
                     return Expanded(
                       child: ListView.separated(
-                        controller: scrollController,
-                        itemCount: articles.length + 1,
+                        controller: viewModel.scrollController,
+                        itemCount: state.newsList.length + 1,
 
                         separatorBuilder:
                             (context, index) => SizedBox(height: 16.h),
 
                         itemBuilder: (context, index) {
-                          if (index < articles.length) {
+                          if (index < state.newsList.length) {
                             return GestureDetector(
                               onTap: () {
                                 showModalBottomSheet(
@@ -255,29 +167,77 @@ class _SearchViewState extends State<SearchView> {
                                   builder: (context) {
                                     return NewsBottomSheet(
                                       description:
-                                          articles[index].description ?? "",
-                                      image: articles[index].urlToImage!,
-                                      url: articles[index].url ?? "",
+                                          state.newsList[index].description ??
+                                          "",
+                                      image: state.newsList[index].urlToImage!,
+                                      url: state.newsList[index].url ?? "",
                                     );
                                   },
                                 );
                               },
                               child: NewsItem(
-                                image: articles[index].urlToImage ?? "",
-                                title: articles[index].title ?? "",
-                                author: articles[index].author ?? "",
+                                image: state.newsList[index].urlToImage ?? "",
+                                title: state.newsList[index].title ?? "",
+                                author: state.newsList[index].author ?? "",
                                 publishedTime:
-                                    articles[index].publishedAt ?? '',
+                                    state.newsList[index].publishedAt ?? '',
                               ),
                             );
+                          } else {
+                            // return Center(child: CircularProgressIndicator());
+                            return BlocSelector<
+                              SearchCubit,
+                              SearchStates,
+                              bool
+                            >(
+                              bloc: viewModel,
+                              selector: (state) {
+                                return viewModel.isLoading;
+                              },
+                              builder: (context, isLoading) {
+                                log("The state is ::$isLoading");
+                                if (viewModel.isLoading) {
+                                  return Center(
+                                    child: CircularProgressIndicator(),
+                                  );
+                                } else {
+                                  return SizedBox();
+                                }
+                              },
+                            );
                           }
-                          return Center(child: CircularProgressIndicator());
                         },
                       ),
                     );
-                  },
-                ),
-              ],
+                  }
+                  // error
+                  else if (state is SearchErrorState) {
+                    // error
+                    return Column(
+                      children: [
+                        Text(
+                          state.errorMessage,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
+
+                        ElevatedButton(
+                          onPressed: () {
+                            viewModel.getNewsByQuery(
+                              query: viewModel.searchController.text,
+                            );
+                          },
+                          child: Text(AppLocalizations.of(context)!.try_again),
+                        ),
+                      ],
+                    );
+                  }
+                  // loading
+                  else {
+                    // loading
+                    return Center(child: CircularProgressIndicator());
+                  }
+                },
+              ),
             ],
           ),
         ),

@@ -1,12 +1,20 @@
+import 'package:hive/hive.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
+part 'news_response_model.g.dart';
 
-class NewsResponseModel {
+@HiveType(typeId: 10)
+class NewsResponseModel extends HiveObject {
+  @HiveField(0)
   String? status;
   // success
+  @HiveField(1)
   int? totalResults;
+  @HiveField(2)
   List<Article>? articles;
   // error
+  @HiveField(3)
   String? code;
+  @HiveField(4)
   String? message;
 
   NewsResponseModel({
@@ -43,14 +51,23 @@ class NewsResponseModel {
   }
 }
 
+@HiveType(typeId: 11)
 class Article {
+  @HiveField(0)
   Source? source;
+  @HiveField(1)
   String? author;
+  @HiveField(2)
   String? title;
+  @HiveField(3)
   String? description;
+  @HiveField(4)
   String? url;
+  @HiveField(5)
   String? urlToImage;
+  @HiveField(6)
   String? publishedAt;
+  @HiveField(7)
   String? content;
 
   Article({

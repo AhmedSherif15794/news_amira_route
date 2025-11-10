@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:news_amira_route/UI/home/category_fragment/widgets/category_card.dart';
-import 'package:news_amira_route/models/category_model.dart';
+import 'package:news_amira_route/UI/home/cubit/home_view_model.dart';
 
 class CategoryFragment extends StatelessWidget {
-  const CategoryFragment({super.key, required this.onCategoryTap});
-  final void Function(CategoryModel) onCategoryTap;
+  const CategoryFragment({super.key});
   @override
   Widget build(BuildContext context) {
+    var viewModel = BlocProvider.of<HomeViewModel>(context);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       child: Column(
@@ -23,21 +24,20 @@ class CategoryFragment extends StatelessWidget {
 
           Expanded(
             child: ListView.separated(
-              itemCount: CategoryModel.getCategoriesList(context).length,
+              itemCount: viewModel.getCategories(context).length,
               separatorBuilder: (context, index) => SizedBox(height: 16.h),
               itemBuilder: (context, index) {
                 return InkWell(
                   borderRadius: BorderRadius.circular(24.r),
                   onTap: () {
-                    onCategoryTap(
-                      CategoryModel.getCategoriesList(context)[index],
+                    viewModel.onCategoryTap(
+                      viewModel.getCategories(context)[index],
                     );
                   },
                   child: CategoryCard(
-                    image:
-                        CategoryModel.getCategoriesList(context)[index].image,
+                    image: viewModel.getCategories(context)[index].image,
                     categoryTitle:
-                        CategoryModel.getCategoriesList(context)[index].title,
+                        viewModel.getCategories(context)[index].title,
                     index: index,
                   ),
                 );

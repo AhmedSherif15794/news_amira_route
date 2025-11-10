@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:news_amira_route/UI/home/cubit/home_view_model.dart';
 import 'package:news_amira_route/UI/home/drawer/widgets/language_bottom_sheet.dart';
 import 'package:news_amira_route/UI/home/drawer/widgets/theme_bottomsheet.dart';
 import 'package:news_amira_route/providers/app_language_provider.dart';
@@ -11,13 +13,13 @@ import 'package:news_amira_route/utils/app_styles.dart';
 import 'package:provider/provider.dart';
 
 class HomeDrawer extends StatelessWidget {
-  const HomeDrawer({super.key, required this.onGoToHomeTap});
-  final void Function() onGoToHomeTap;
+  const HomeDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
     var themeProvider = Provider.of<AppThemeProvider>(context);
     var languageProvider = Provider.of<AppLanguageProvider>(context);
+    var homeViewModel = BlocProvider.of<HomeViewModel>(context);
     return Drawer(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Column(
@@ -38,6 +40,7 @@ class HomeDrawer extends StatelessWidget {
             ),
           ),
 
+          // go to home,theme and language
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Column(
@@ -47,7 +50,7 @@ class HomeDrawer extends StatelessWidget {
                 GestureDetector(
                   onTap: () {
                     // go to home
-                    onGoToHomeTap();
+                    homeViewModel.onHomeTap();
                     Navigator.pop(context);
                   },
                   child: Row(

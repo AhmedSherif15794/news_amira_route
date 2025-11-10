@@ -20,18 +20,18 @@ class ApiManager {
     required String categoryId,
     required String languageCode,
   }) async {
-    Uri url =
-        Uri.https(ApiConstants.apiNewsBaseUrl, EndPoints.newsApiSourcesApi, {
-          "api_token": ApiConstants.secondapiToken,
-          "categories": categoryId,
-          "language": languageCode,
-        });
-    http.Response response = await http.get(url);
     try {
+      Uri url =
+          Uri.https(ApiConstants.apiNewsBaseUrl, EndPoints.newsApiSourcesApi, {
+            "api_token": ApiConstants.secondapiToken,
+            "categories": categoryId,
+            "language": languageCode,
+          });
+      http.Response response = await http.get(url);
       Map<String, dynamic> json = jsonDecode(response.body);
       return TheNewsApiSourceModel.fromJson(json);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -40,31 +40,31 @@ class ApiManager {
     required String sourceId,
     required int page,
   }) async {
-    Uri url = Uri.https(ApiConstants.apiNewsBaseUrl, EndPoints.newsApiNewsApi, {
-      "api_token": ApiConstants.secondapiToken,
-      "source_ids": sourceId,
-      "page": page.toString(),
-    });
-    http.Response response = await http.get(url);
     try {
+      Uri url =
+          Uri.https(ApiConstants.apiNewsBaseUrl, EndPoints.newsApiNewsApi, {
+            "api_token": ApiConstants.secondapiToken,
+            "source_ids": sourceId,
+            "page": page.toString(),
+          });
+      http.Response response = await http.get(url);
       Map<String, dynamic> json = jsonDecode(response.body);
       return TheNewsApiNewsModel.fromJson(json);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
   // first api
-  static Future<SourceResponseModel?> getSourcesByCategory({
+  Future<SourceResponseModel?> getSourcesByCategory({
     required String categoryId,
   }) async {
-    Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.sourcesApi, {
-      "apiKey": ApiConstants.khaledApiKey,
-      "category": categoryId,
-    });
-    http.Response response = await http.get(url);
-
     try {
+      Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.sourcesApi, {
+        "apiKey": ApiConstants.khaledApiKey,
+        "category": categoryId,
+      });
+      http.Response response = await http.get(url);
       // response body
       String responseBody = response.body;
       // convert the response body (String) to json
@@ -72,48 +72,46 @@ class ApiManager {
       // convert json to our model
       return SourceResponseModel.fromJson(json);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
   // first api
-  static Future<NewsResponseModel?> getNewsBySource({
+  Future<NewsResponseModel?> getNewsBySource({
     required String sourceId,
     required int page,
   }) async {
-    Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.newsApi, {
-      "apiKey": ApiConstants.khaledApiKey,
-      "sources": sourceId,
-      "page": page.toString(),
-      "pageSize": 20.toString(),
-    });
-    http.Response response = await http.get(url);
-
     try {
+      Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.newsApi, {
+        "apiKey": ApiConstants.khaledApiKey,
+        "sources": sourceId,
+        "page": page.toString(),
+        "pageSize": 20.toString(),
+      });
+      http.Response response = await http.get(url);
       var json = jsonDecode(response.body);
       return NewsResponseModel.fromJson(json);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
-  static Future<NewsResponseModel?> getNewsByquery({
+  Future<NewsResponseModel?> getNewsByquery({
     required int page,
     required String query,
   }) async {
-    Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.newsApi, {
-      "apiKey": ApiConstants.khaledApiKey,
-      "q": query,
-      "page": page.toString(),
-      "pageSize": 20.toString(),
-    });
-    http.Response response = await http.get(url);
-
     try {
+      Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.newsApi, {
+        "apiKey": ApiConstants.khaledApiKey,
+        "q": query,
+        "page": page.toString(),
+        "pageSize": 20.toString(),
+      });
+      http.Response response = await http.get(url);
       var json = jsonDecode(response.body);
       return NewsResponseModel.fromJson(json);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 }

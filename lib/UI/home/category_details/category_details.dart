@@ -1,113 +1,97 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_amira_route/Api/api_manager.dart';
-import 'package:news_amira_route/UI/home/category_details/widgets/news_widget.dart';
-import 'package:news_amira_route/UI/home/category_details/widgets/sources_tab_widget.dart';
-import 'package:news_amira_route/models/category_model.dart';
+import 'package:news_amira_route/UI/home/category_details/news/news_widget.dart';
+import 'package:news_amira_route/UI/home/category_details/sources/sources_tab_widget.dart';
+import 'package:news_amira_route/UI/home/cubit/home_states.dart';
+import 'package:news_amira_route/UI/home/cubit/home_view_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:news_amira_route/models/source_response_model.dart';
-import 'package:news_amira_route/providers/app_language_provider.dart';
-import 'package:provider/provider.dart';
 
 class CategoryDetails extends StatefulWidget {
-  const CategoryDetails({super.key, required this.categoryModel});
-  final CategoryModel categoryModel;
+  const CategoryDetails({super.key});
+  // final CategoryModel categoryModel;
   @override
   State<CategoryDetails> createState() => _CategoryDetailsState();
 }
 
 class _CategoryDetailsState extends State<CategoryDetails> {
-  int currentTabIndex = 0;
+  late HomeViewModel homeViewModel;
+  @override
+  void initState() {
+    homeViewModel = BlocProvider.of<HomeViewModel>(context);
+    homeViewModel.getSourcesByCategoryId(
+      categoryId: homeViewModel.category!.id,
+    );
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    var langProvider = Provider.of<AppLanguageProvider>(context);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
 
-      child: FutureBuilder<SourceResponseModel?>(
-        future: ApiManager.getSourcesByCategory(
-          categoryId: widget.categoryModel.id,
-          // languageCode: langProvider.language.languageCode,
-        ),
-        // ApiManager.getSources(widget.categoryModel.id),
-        builder: (context, snapshot) {
+      child: BlocBuilder<HomeViewModel, HomeStates>(
+        buildWhen: (previous, current) {
+          if (current is SourcesStates) {
+            return true;
+          }
+          return false;
+        },
+        builder: (context, state) {
           // loading
-          if (snapshot.connectionState == ConnectionState.waiting) {
+          if (state is SourceLoadingState) {
             return Center(child: CircularProgressIndicator());
           }
           // error
-          if (snapshot.hasError) {
+          else if (state is SourceErrorState) {
             return Column(
               children: [
                 Text(
-                  AppLocalizations.of(context)!.oops_something_went_wrong,
+                  state.errorMessage,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
 
                 ElevatedButton(
                   onPressed: () {
-                    ApiManager.getTheNewsApiSources(
-                      categoryId: widget.categoryModel.id,
-                      languageCode: langProvider.language.languageCode,
+                    homeViewModel.getSourcesByCategoryId(
+                      categoryId: homeViewModel.category!.id,
                     );
-                    setState(() {});
                   },
                   child: Text(AppLocalizations.of(context)!.try_again),
                 ),
               ],
             );
           }
-          // error response
-          if (snapshot.data!.status != 'ok') {
-            return Column(
-              children: [
-                Text(
-                  snapshot.data!.message!,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    ApiManager.getSourcesByCategory(
-                      categoryId: widget.categoryModel.id,
-                      // languageCode: langProvider.language.languageCode,
-                    );
-                    setState(() {});
-                  },
-                  child: Text(AppLocalizations.of(context)!.try_again),
-                ),
-              ],
+          // success
+          else if (state is SourceSuccessState) {
+            return RefreshIndicator(
+              onRefresh: () async {
+                homeViewModel.getSourcesByCategoryId(
+                  categoryId: homeViewModel.category!.id,
+                );
+              },
+              backgroundColor: Theme.of(context).primaryColor,
+              color: Theme.of(context).scaffoldBackgroundColor,
+
+              child: Column(
+                children: [
+                  // Source tabs
+                  SourcesTabWidget(
+                    currentTabIndex: homeViewModel.sourceTapIndex,
+                    sources: state.sourcesList,
+                    onTap: homeViewModel.onSourceTap,
+                  ),
+                  // news
+                  Expanded(
+                    child: NewsWidget(
+                      source: state.sourcesList[homeViewModel.sourceTapIndex],
+                    ),
+                  ),
+                ],
+              ),
             );
           }
-
-          List<Source> sources = snapshot.data?.sources ?? [];
-
-          return RefreshIndicator(
-            onRefresh: () async {
-              await ApiManager.getSourcesByCategory(
-                categoryId: widget.categoryModel.id,
-                // languageCode: langProvider.language.languageCode,
-              );
-              setState(() {});
-            },
-            backgroundColor: Theme.of(context).primaryColor,
-            color: Theme.of(context).scaffoldBackgroundColor,
-
-            child: Column(
-              children: [
-                // Source tabs
-                SourcesTabWidget(
-                  currentTabIndex: currentTabIndex,
-                  sources: sources,
-                  onTap: (sourcesTabWidgetsCurrentTab) {
-                    currentTabIndex = sourcesTabWidgetsCurrentTab;
-                    setState(() {});
-                  },
-                ),
-                // news
-                NewsWidget(source: sources[currentTabIndex]),
-              ],
-            ),
-          );
+          return const SizedBox();
         },
       ),
     );
