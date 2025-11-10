@@ -14,7 +14,6 @@ import 'package:provider/provider.dart';
 
 class HomeDrawer extends StatelessWidget {
   const HomeDrawer({super.key});
-  // final void Function() onGoToHomeTap;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +40,7 @@ class HomeDrawer extends StatelessWidget {
             ),
           ),
 
+          // go to home,theme and language
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Column(

@@ -58,7 +58,7 @@ class NewsItem extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
               height: 300.h,
-              fit: BoxFit.cover,
+              fit: BoxFit.fill,
             ),
           ),
 

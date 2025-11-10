@@ -2,12 +2,11 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_amira_route/UI/home/category_details/news/cubit/news_cubit.dart';
-import 'package:news_amira_route/UI/home/category_details/news/cubit/news_states.dart';
 import 'package:news_amira_route/UI/home/category_details/news/widgets/news_bottom_sheet.dart';
 import 'package:news_amira_route/UI/home/category_details/news/widgets/news_item.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:news_amira_route/di/di.dart';
+import 'package:news_amira_route/UI/home/cubit/home_states.dart';
+import 'package:news_amira_route/UI/home/cubit/home_view_model.dart';
 import 'package:news_amira_route/models/source_response_model.dart';
 import 'package:news_amira_route/utils/app_colors.dart';
 
@@ -20,47 +19,38 @@ class NewsWidget extends StatefulWidget {
 }
 
 class _NewsWidgetState extends State<NewsWidget> {
-  NewsCubit viewModel = NewsCubit(newsRepository: injectNewsRepository());
-
+  late HomeViewModel homeViewModel;
   @override
   void initState() {
-    viewModel.getNewsBySource(sourceId: widget.source.id!);
+    homeViewModel = BlocProvider.of<HomeViewModel>(context);
+    homeViewModel.getNewsBySource(sourceId: widget.source.id!);
 
-    viewModel.scrollController.addListener(() async {
+    homeViewModel.scrollController.addListener(() async {
       final List<ConnectivityResult> connectivityResult =
           await (Connectivity().checkConnectivity());
       // no internet => local
-      if (viewModel.scrollController.position.atEdge &&
-          viewModel.scrollController.position.pixels != 0 &&
-          !viewModel.isLoading &&
+      if (homeViewModel.scrollController.position.atEdge &&
+          homeViewModel.scrollController.position.pixels != 0 &&
+          !homeViewModel.isLoading &&
           !connectivityResult.contains(ConnectivityResult.none)) {
-        viewModel.getNewsBySource(sourceId: widget.source.id!, loadMore: true);
+        homeViewModel.getNewsBySource(
+          sourceId: widget.source.id!,
+          loadMore: true,
+        );
       }
     });
     super.initState();
   }
 
   @override
-  void didUpdateWidget(covariant NewsWidget oldWidget) {
-    if (oldWidget.source.id != widget.source.id) {
-      viewModel.allArticles = [];
-      viewModel.page = 1;
-      viewModel.getNewsBySource(sourceId: widget.source.id!);
-    }
-    super.didUpdateWidget(oldWidget);
-  }
-
-  @override
-  void dispose() {
-    viewModel.close();
-    viewModel.scrollController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewsCubit, NewsState>(
-      bloc: viewModel,
+    return BlocBuilder<HomeViewModel, HomeStates>(
+      buildWhen: (previous, current) {
+        if (current is NewsStates) {
+          return true;
+        }
+        return false;
+      },
       builder: (context, state) {
         // error
         if (state is NewsErrorState) {
@@ -73,7 +63,7 @@ class _NewsWidgetState extends State<NewsWidget> {
 
               ElevatedButton(
                 onPressed: () {
-                  viewModel.getNewsBySource(sourceId: widget.source.id!);
+                  homeViewModel.getNewsBySource(sourceId: widget.source.id!);
                 },
                 child: Text(AppLocalizations.of(context)!.try_again),
               ),
@@ -94,7 +84,7 @@ class _NewsWidgetState extends State<NewsWidget> {
             );
           }
           return ListView.separated(
-            controller: viewModel.scrollController,
+            controller: homeViewModel.scrollController,
 
             itemCount: state.newslist.length + 1,
 
