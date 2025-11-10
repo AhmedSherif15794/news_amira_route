@@ -1,0 +1,13 @@
+import 'package:news_amira_route/models/news_response_model.dart';
+
+abstract class NewsRepository {
+  Future<NewsResponseModel?> getNewsBySource({
+    required String sourceId,
+    required int page,
+  });
+
+  Future<NewsResponseModel?> getNewsByQuery({
+    required String query,
+    required int page,
+  });
+}
