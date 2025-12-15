@@ -20,7 +20,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
   void initState() {
     homeViewModel = BlocProvider.of<HomeViewModel>(context);
     homeViewModel.getSourcesByCategoryId(
-      categoryId: homeViewModel.category!.id,
+      categoryId: homeViewModel.currentCategory!.id,
     );
     super.initState();
   }
@@ -45,16 +45,23 @@ class _CategoryDetailsState extends State<CategoryDetails> {
           // error
           else if (state is SourceErrorState) {
             return Column(
+              spacing: 22.h,
               children: [
-                Text(
-                  state.errorMessage,
-                  style: Theme.of(context).textTheme.bodyLarge,
+                Center(
+                  child: Text(
+                    state.errorMessage == "Oops, something went wrong"
+                        ? AppLocalizations.of(
+                          context,
+                        )!.oops_something_went_wrong
+                        : state.errorMessage,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
                 ),
 
                 ElevatedButton(
                   onPressed: () {
                     homeViewModel.getSourcesByCategoryId(
-                      categoryId: homeViewModel.category!.id,
+                      categoryId: homeViewModel.currentCategory!.id,
                     );
                   },
                   child: Text(AppLocalizations.of(context)!.try_again),
