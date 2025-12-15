@@ -7,8 +7,8 @@ import 'package:news_amira_route/UI/home/category_details/news/widgets/news_item
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:news_amira_route/UI/home/cubit/home_states.dart';
 import 'package:news_amira_route/UI/home/cubit/home_view_model.dart';
-import 'package:news_amira_route/models/source_response_model.dart';
-import 'package:news_amira_route/utils/app_colors.dart';
+import 'package:news_amira_route/data/models/source_response_model.dart';
+import 'package:news_amira_route/core/utils/app_colors.dart';
 
 // ignore: must_be_immutable
 class NewsWidget extends StatefulWidget {

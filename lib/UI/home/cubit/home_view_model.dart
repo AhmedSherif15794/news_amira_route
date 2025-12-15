@@ -2,12 +2,12 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_amira_route/UI/home/cubit/home_states.dart';
-import 'package:news_amira_route/data/categories/repository/category_repository.dart';
-import 'package:news_amira_route/data/news/repository/news_repository.dart';
-import 'package:news_amira_route/data/sources/repository/sources_repository.dart';
-import 'package:news_amira_route/models/category_model.dart';
-import 'package:news_amira_route/models/news_response_model.dart';
-import 'package:news_amira_route/models/source_response_model.dart';
+import 'package:news_amira_route/data/repositories/categories/repository/category_repository.dart';
+import 'package:news_amira_route/data/repositories/news/repository/news_repository.dart';
+import 'package:news_amira_route/data/repositories/sources/repository/sources_repository.dart';
+import 'package:news_amira_route/data/models/category_model.dart';
+import 'package:news_amira_route/data/models/news_response_model.dart';
+import 'package:news_amira_route/data/models/source_response_model.dart';
 
 class HomeViewModel extends Cubit<HomeStates> {
   CategoryRepository categoryRepository;
@@ -64,7 +64,13 @@ class HomeViewModel extends Cubit<HomeStates> {
     } catch (e) {
       // Error
       log(e.toString());
-      emit(SourceErrorState(errorMessage: "Oops, something went wrong"));
+      emit(
+        SourceErrorState(
+          errorMessage:
+              // AppLocalizations.of(context)!.oops_something_went_wrong
+              "Oops, something went wrong",
+        ),
+      );
     }
   }
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_amira_route/UI/search/cubit/search_states.dart';
-import 'package:news_amira_route/data/news/repository/news_repository.dart';
-import 'package:news_amira_route/models/news_response_model.dart';
+import 'package:news_amira_route/data/repositories/news/repository/news_repository.dart';
+import 'package:news_amira_route/data/models/news_response_model.dart';
 
 class SearchCubit extends Cubit<SearchStates> {
   NewsRepository newsRepository;
