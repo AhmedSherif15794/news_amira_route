@@ -46,7 +46,6 @@ class HomeViewModel extends Cubit<HomeStates> {
 
   void getSourcesByCategoryId({required String categoryId}) async {
     try {
-      log("دخل في السورسيس");
       allSourcesList = [];
       sourceTapIndex = 0;
       emit(SourceLoadingState());
