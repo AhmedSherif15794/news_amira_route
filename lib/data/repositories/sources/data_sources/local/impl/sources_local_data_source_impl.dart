@@ -5,9 +5,13 @@ import 'package:news_amira_route/data/models/source_response_model.dart';
 class SourcesLocalDataSourceImpl implements SourcesLocalDataSource {
   @override
   Future<SourceResponseModel?> getSourcesByCategoryId(String cateogryId) async {
-    var box = await Hive.openBox("Sources");
-    var response = box.get(cateogryId);
-    return response;
+    try {
+      var box = await Hive.openBox("Sources");
+      var response = box.get(cateogryId);
+      return response;
+    } catch (e) {
+      rethrow;
+    }
   }
 
   @override

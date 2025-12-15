@@ -42,7 +42,7 @@ class _HomeViewState extends State<HomeView> {
               if (state is CategoryFragmentState) {
                 return Text(AppLocalizations.of(context)!.home);
               } else {
-                return Text(viewModel.category!.title);
+                return Text(viewModel.currentCategory!.title);
               }
             },
           ),

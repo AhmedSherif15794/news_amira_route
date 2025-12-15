@@ -20,7 +20,7 @@ class HomeViewModel extends Cubit<HomeStates> {
   }) : super(CategoryFragmentState());
 
   // hold data , handle logic
-  CategoryModel? category;
+  CategoryModel? currentCategory;
   List<Source> allSourcesList = [];
   int sourceTapIndex = 0;
 
@@ -34,19 +34,20 @@ class HomeViewModel extends Cubit<HomeStates> {
   }
 
   void onCategoryTap(CategoryModel selectedCategory) {
-    category = selectedCategory;
-    emit(CategoryDetailsState(category: selectedCategory));
+    currentCategory = selectedCategory;
+    emit(CategoryDetailsState(category: currentCategory!));
   }
 
   void onHomeTap() {
-    category = null;
+    currentCategory = null;
     // sourceTapIndex = 0;
     emit(CategoryFragmentState());
   }
 
   void getSourcesByCategoryId({required String categoryId}) async {
     try {
-      allSourcesList.clear();
+      log("دخل في السورسيس");
+      allSourcesList = [];
       sourceTapIndex = 0;
       emit(SourceLoadingState());
       var response = await sourcesRepository.getSourcesByCategoryId(
@@ -64,20 +65,14 @@ class HomeViewModel extends Cubit<HomeStates> {
     } catch (e) {
       // Error
       log(e.toString());
-      emit(
-        SourceErrorState(
-          errorMessage:
-              // AppLocalizations.of(context)!.oops_something_went_wrong
-              "Oops, something went wrong",
-        ),
-      );
+      emit(SourceErrorState(errorMessage: "Oops, something went wrong"));
     }
   }
 
   void onSourceTap(int currentIndex) {
     emit(SourceLoadingState());
     sourceTapIndex = currentIndex;
-    allArticles.clear();
+    allArticles = [];
     newsPage = 1;
     isLoading = false;
     getNewsBySource(sourceId: allSourcesList[currentIndex].id!);

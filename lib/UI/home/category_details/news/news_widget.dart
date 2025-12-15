@@ -55,10 +55,15 @@ class _NewsWidgetState extends State<NewsWidget> {
         // error
         if (state is NewsErrorState) {
           return Column(
+            spacing: 22.h,
             children: [
-              Text(
-                state.errorMessage,
-                style: Theme.of(context).textTheme.bodyLarge,
+              Center(
+                child: Text(
+                  state.errorMessage == "Oops, something went wrong"
+                      ? AppLocalizations.of(context)!.oops_something_went_wrong
+                      : state.errorMessage,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
               ),
 
               ElevatedButton(
