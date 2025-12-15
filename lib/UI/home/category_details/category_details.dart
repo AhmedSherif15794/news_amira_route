@@ -66,8 +66,8 @@ class _CategoryDetailsState extends State<CategoryDetails> {
           else if (state is SourceSuccessState) {
             return RefreshIndicator(
               onRefresh: () async {
-                homeViewModel.getSourcesByCategoryId(
-                  categoryId: homeViewModel.category!.id,
+                homeViewModel.getNewsBySource(
+                  sourceId: state.sourcesList[homeViewModel.sourceTapIndex].id!,
                 );
               },
               backgroundColor: Theme.of(context).primaryColor,
