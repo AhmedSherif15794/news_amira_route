@@ -7,9 +7,9 @@ import 'package:news_amira_route/UI/home/category_fragment/category_fragment.dar
 import 'package:news_amira_route/UI/home/cubit/home_states.dart';
 import 'package:news_amira_route/UI/home/cubit/home_view_model.dart';
 import 'package:news_amira_route/UI/home/drawer/home_drawer.dart';
-import 'package:news_amira_route/di/di.dart';
-import 'package:news_amira_route/utils/app_assets.dart';
-import 'package:news_amira_route/utils/app_routes.dart';
+import 'package:news_amira_route/core/di/di.dart';
+import 'package:news_amira_route/core/utils/app_assets.dart';
+import 'package:news_amira_route/core/utils/app_routes.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});

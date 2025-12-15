@@ -1,8 +1,8 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_amira_route/models/source_response_model.dart';
-import 'package:news_amira_route/utils/app_colors.dart';
+import 'package:news_amira_route/core/utils/app_colors.dart';
+import 'package:news_amira_route/data/models/source_response_model.dart';
 
 // ignore: must_be_immutable
 class SourcesTabWidget extends StatefulWidget {
@@ -58,49 +58,8 @@ class _SourcesTabWidgetState extends State<SourcesTabWidget> {
                   );
                 }).toList(),
           ),
-
-          // Expanded(
-          //   child: TabBarView(
-          //     physics: AlwaysScrollableScrollPhysics(),
-
-          //     children:
-          //         widget.sources.map((e) {
-          //           return NewsWidget(source: e);
-          //         }).toList(),
-          //   ),
-          // ),
         ],
       ),
     );
-
-    // return ListView.separated(
-    //   scrollDirection: Axis.horizontal,
-
-    //   separatorBuilder: (context, index) => SizedBox(width: 10.w),
-
-    //   itemCount: widget.sources.length,
-
-    //   itemBuilder:
-    //       (context, index) => GestureDetector(
-    //         onTap: () {
-    //           tabProvider.changeTabIndex(index);
-    //           setState(() {});
-    //           // widget.onTap();
-    //           log("widget.currentTabIndex  :  ${tabProvider.currentTabIndex}");
-    //         },
-
-    //         child: Text(
-    //           widget.sources[index].name ?? "",
-    //           style:
-    //               tabProvider.currentTabIndex == index
-    //                   ? Theme.of(context).textTheme.displayMedium!.copyWith(
-    //                     decoration: TextDecoration.underline,
-    //                     decorationColor: Theme.of(context).primaryColor,
-    //                     decorationThickness: 2,
-    //                   )
-    //                   : Theme.of(context).textTheme.bodySmall,
-    //         ),
-    //       ),
-    // );
   }
 }

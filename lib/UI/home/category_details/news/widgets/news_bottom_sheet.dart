@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_amira_route/utils/app_assets.dart';
+import 'package:news_amira_route/core/utils/app_assets.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:news_amira_route/utils/app_functions.dart';
+import 'package:news_amira_route/core/utils/app_functions.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class NewsBottomSheet extends StatelessWidget {

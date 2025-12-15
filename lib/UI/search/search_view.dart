@@ -9,9 +9,9 @@ import 'package:news_amira_route/UI/home/category_details/news/widgets/news_bott
 import 'package:news_amira_route/UI/home/category_details/news/widgets/news_item.dart';
 import 'package:news_amira_route/UI/search/cubit/search_cubit.dart';
 import 'package:news_amira_route/UI/search/cubit/search_states.dart';
-import 'package:news_amira_route/di/di.dart';
-import 'package:news_amira_route/utils/app_assets.dart';
-import 'package:news_amira_route/utils/app_colors.dart';
+import 'package:news_amira_route/core/di/di.dart';
+import 'package:news_amira_route/core/utils/app_assets.dart';
+import 'package:news_amira_route/core/utils/app_colors.dart';
 
 class SearchView extends StatefulWidget {
   const SearchView({super.key});

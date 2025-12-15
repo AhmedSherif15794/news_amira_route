@@ -1,6 +1,6 @@
-import 'package:news_amira_route/models/category_model.dart';
-import 'package:news_amira_route/models/news_response_model.dart';
-import 'package:news_amira_route/models/source_response_model.dart';
+import 'package:news_amira_route/data/models/category_model.dart';
+import 'package:news_amira_route/data/models/news_response_model.dart';
+import 'package:news_amira_route/data/models/source_response_model.dart';
 
 abstract class HomeStates {}
 
