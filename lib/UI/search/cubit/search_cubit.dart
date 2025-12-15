@@ -1,8 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_amira_route/UI/search/cubit/search_states.dart';
-import 'package:news_amira_route/data/news/repository/news_repository.dart';
-import 'package:news_amira_route/models/news_response_model.dart';
+import 'package:news_amira_route/data/repositories/news/repository/news_repository.dart';
+import 'package:news_amira_route/data/models/news_response_model.dart';
 
 class SearchCubit extends Cubit<SearchStates> {
   NewsRepository newsRepository;
@@ -10,7 +12,6 @@ class SearchCubit extends Cubit<SearchStates> {
     : super(SearchInitialState(initialMessage: "Search for any news "));
 
   // Hold data , Handle logic
-  // String? errorMessage;
   List<Article> articles = [];
   int page = 1;
   bool isLoading = false;
@@ -19,7 +20,7 @@ class SearchCubit extends Cubit<SearchStates> {
 
   void getNewsByQuery({required String query, bool loadMore = false}) async {
     if (!loadMore) {
-      articles.clear();
+      articles = [];
       page = 1;
       emit(SearchLodingState());
       try {
@@ -30,7 +31,8 @@ class SearchCubit extends Cubit<SearchStates> {
         articles.addAll(response?.articles ?? []);
         emit(SearchSuccessState(newsList: articles));
       } catch (e) {
-        emit(SearchErrorState(errorMessage: e.toString()));
+        log(e.toString());
+        emit(SearchErrorState(errorMessage: "Oops, something went wrong"));
       }
     } else {
       isLoading = true;
@@ -48,7 +50,8 @@ class SearchCubit extends Cubit<SearchStates> {
         articles.addAll(response.articles ?? []);
         emit(SearchSuccessState(newsList: articles));
       } catch (e) {
-        emit(SearchErrorState(errorMessage: e.toString()));
+        log(e.toString());
+        emit(SearchErrorState(errorMessage: "Oops, something went wrong"));
         page--;
       } finally {
         isLoading = false;

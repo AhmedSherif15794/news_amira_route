@@ -6,10 +6,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:news_amira_route/UI/home/cubit/home_view_model.dart';
 import 'package:news_amira_route/UI/home/drawer/widgets/language_bottom_sheet.dart';
 import 'package:news_amira_route/UI/home/drawer/widgets/theme_bottomsheet.dart';
-import 'package:news_amira_route/providers/app_language_provider.dart';
-import 'package:news_amira_route/providers/app_theme_provider.dart';
-import 'package:news_amira_route/utils/app_assets.dart';
-import 'package:news_amira_route/utils/app_styles.dart';
+import 'package:news_amira_route/core/providers/app_language_provider.dart';
+import 'package:news_amira_route/core/providers/app_theme_provider.dart';
+import 'package:news_amira_route/core/utils/app_assets.dart';
+import 'package:news_amira_route/core/utils/app_styles.dart';
 import 'package:provider/provider.dart';
 
 class HomeDrawer extends StatelessWidget {

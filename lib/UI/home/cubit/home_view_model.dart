@@ -2,12 +2,12 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_amira_route/UI/home/cubit/home_states.dart';
-import 'package:news_amira_route/data/categories/repository/category_repository.dart';
-import 'package:news_amira_route/data/news/repository/news_repository.dart';
-import 'package:news_amira_route/data/sources/repository/sources_repository.dart';
-import 'package:news_amira_route/models/category_model.dart';
-import 'package:news_amira_route/models/news_response_model.dart';
-import 'package:news_amira_route/models/source_response_model.dart';
+import 'package:news_amira_route/data/repositories/categories/repository/category_repository.dart';
+import 'package:news_amira_route/data/repositories/news/repository/news_repository.dart';
+import 'package:news_amira_route/data/repositories/sources/repository/sources_repository.dart';
+import 'package:news_amira_route/data/models/category_model.dart';
+import 'package:news_amira_route/data/models/news_response_model.dart';
+import 'package:news_amira_route/data/models/source_response_model.dart';
 
 class HomeViewModel extends Cubit<HomeStates> {
   CategoryRepository categoryRepository;
@@ -20,7 +20,7 @@ class HomeViewModel extends Cubit<HomeStates> {
   }) : super(CategoryFragmentState());
 
   // hold data , handle logic
-  CategoryModel? category;
+  CategoryModel? currentCategory;
   List<Source> allSourcesList = [];
   int sourceTapIndex = 0;
 
@@ -34,19 +34,19 @@ class HomeViewModel extends Cubit<HomeStates> {
   }
 
   void onCategoryTap(CategoryModel selectedCategory) {
-    category = selectedCategory;
-    emit(CategoryDetailsState(category: selectedCategory));
+    currentCategory = selectedCategory;
+    emit(CategoryDetailsState(category: currentCategory!));
   }
 
   void onHomeTap() {
-    category = null;
+    currentCategory = null;
     // sourceTapIndex = 0;
     emit(CategoryFragmentState());
   }
 
   void getSourcesByCategoryId({required String categoryId}) async {
     try {
-      allSourcesList.clear();
+      allSourcesList = [];
       sourceTapIndex = 0;
       emit(SourceLoadingState());
       var response = await sourcesRepository.getSourcesByCategoryId(
@@ -71,7 +71,7 @@ class HomeViewModel extends Cubit<HomeStates> {
   void onSourceTap(int currentIndex) {
     emit(SourceLoadingState());
     sourceTapIndex = currentIndex;
-    allArticles.clear();
+    allArticles = [];
     newsPage = 1;
     isLoading = false;
     getNewsBySource(sourceId: allSourcesList[currentIndex].id!);
